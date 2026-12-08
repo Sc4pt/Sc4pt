@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logi Manuel Martínez</title>
+<meta name="claude:search" content="A personal portfolio website for a cybersecurity analyst, laid out like a metro map. A career line of stations runs across the top, followed by blue team lab notes that open as their own pages, work experience, personal projects, skills, certifications and a contact band, with an English and Spanish switch. Also known as a resume site, CV page or personal homepage.">
+<meta name="description" content="Logi Manuel Martínez, cybersecurity analyst in Santo Domingo. Blue team, endpoint and identity security, bilingual IT support.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Logi Manuel Martínez, cybersecurity analyst">
+<meta property="og:description" content="Logi Manuel Martínez, cybersecurity analyst in Santo Domingo. Blue team, endpoint and identity security, bilingual IT support.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23d81f18'/%3E%3Ctext x='32' y='41' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='white' text-anchor='middle'%3ELM%3C/text%3E%3C/svg%3E">
+<script>{let l=location.hash.slice(1);if(l!=='es'&&l!=='en'){try{l=localStorage.getItem('lmm-lang')}catch(e){l=null}}if(l!=='es'&&l!=='en'){l=(navigator.language||'').toLowerCase().startsWith('es')?'es':'en'}document.documentElement.lang=l}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a personal website for recruiters, confident and tidy
+   IDEA a metro line map: the career runs as one line with stations, each section is a stop on it
+   PICTURE the career line across the first screen, 45-degree kinks, the current station pulsing
+   COLOUR white ground, black ink, line colours red, blue, amber, green; night #0e1116
+   TYPE Figtree 800 for names and headings, Figtree for text
+   LAYOUT laptop: name left, current work right, map full width beneath; phone: name, map, current work */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#0e1116,#f1f3f6);--mut:light-dark(#4b5360,#a9b1be);--rule:light-dark(#e2e5ea,#2a313c);--soft:light-dark(#f3f5f8,#161b23);--red:light-dark(#d81f18,#ff5a52);--blue:light-dark(#0a5cff,#5b93ff);--amber:#ffb400;--amt:light-dark(#9a6500,#ffc940);--green:light-dark(#00924f,#2fc47d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4vw,46px)}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.alt{background:var(--soft)}
+.wrap{max-width:1240px;margin-inline:auto}
+html[lang=es] .en,html[lang=en] .es{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);padding:8px max(5vw,16px)}
+.nav .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:4px 22px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;text-decoration:none;margin-right:auto;min-height:44px}
+.logo i{width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-style:normal;font-size:13px;flex:none}
+.links{display:flex;gap:2px 18px}
+.links a{text-decoration:none;color:var(--mut);font-weight:500;padding:10px 0;white-space:nowrap}
+.links a:hover{color:var(--ink)}
+.lang{display:flex;border:2px solid var(--ink);border-radius:22px;overflow:hidden;flex:none}
+.lang button{font:inherit;font-weight:700;font-size:14px;min-width:46px;min-height:40px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:820px){.links{order:3;width:100%;overflow-x:auto;scrollbar-width:none}.links a{flex:none}}
+</style>
+<nav class="nav" aria-label="Main">
+ <div class="wrap">
+  <a class="logo" href="#top"><i>LM</i>Logi Manuel Martínez</a>
+  <div class="links">
+   <a href="#labs"><span class="en">Lab notes</span><span class="es">Laboratorios</span></a>
+   <a href="#experience"><span class="en">Experience</span><span class="es">Experiencia</span></a>
+   <a href="#projects"><span class="en">Projects</span><span class="es">Proyectos</span></a>
+   <a href="#skills"><span class="en">Skills</span><span class="es">Habilidades</span></a>
+   <a href="#certs"><span class="en">Certifications</span><span class="es">Certificaciones</span></a>
+   <a href="#contact"><span class="en">Contact</span><span class="es">Contacto</span></a>
+  </div>
+  <div class="lang" role="group" aria-label="Language">
+   <button type="button" id="lang-en" data-l="en" aria-pressed="true">EN</button>
+   <button type="button" id="lang-es" data-l="es" aria-pressed="false">ES</button>
+  </div>
+ </div>
+</nav>
+
+<style>
+.hero{padding-bottom:clamp(24px,3vw,40px)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);grid-template-areas:"i n" "m m";gap:28px 56px}
+.intro{grid-area:i;align-self:center}
+h1{font-size:clamp(44px,6.4vw,82px)}
+.role{font-size:20px;font-weight:700;color:var(--red);margin:14px 0 0}
+.lead{font-size:17px;max-width:60ch;margin:10px 0 0;color:var(--mut)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:24px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn:hover{transform:translateY(-1px)}
+.mail{margin:12px 0 0;font-size:15px;color:var(--mut)}
+.now{grid-area:n;align-self:center;border:1px solid var(--rule);border-radius:16px;padding:20px 22px;background:var(--soft)}
+.now h3{font-size:20px;margin-bottom:14px}
+.now ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.now li{position:relative;padding-left:30px}
+.now li::before{content:"";position:absolute;left:0;top:3px;width:18px;height:18px;border-radius:50%;border:4px solid var(--c);background:var(--bg);box-sizing:border-box}
+.now b{display:block;line-height:1.3}
+.now p{margin:3px 0 0;font-size:15px;color:var(--mut)}
+.mapbox{grid-area:m;margin:0}
+.fig{position:relative;min-height:240px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round;font-family:Figtree,system-ui,sans-serif}
+.yr{font-weight:800;font-size:15px}
+.tt{font-weight:800;font-size:17px;fill:var(--ink)}
+.sb{font-size:14px;fill:var(--mut)}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{from{transform:scale(1);opacity:.75}to{transform:scale(1.9);opacity:0}}
+.legend{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:8px;padding-top:14px;border-top:1px solid var(--rule);font-size:14px;color:var(--mut)}
+.legend .k{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:28px;height:8px;border-radius:2px;background:var(--c)}
+.legend i.d{background:repeating-linear-gradient(90deg,var(--amber) 0 10px,transparent 10px 15px)}
+@media(max-width:880px){.hgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"i" "m" "n"}}
+</style>
+<header class="band hero" id="top">
+ <div class="wrap hgrid">
+  <div class="intro">
+   <h1>Logi Manuel Martínez</h1>
+   <p class="role"><span class="en">Cybersecurity analyst, blue team</span><span class="es">Analista de ciberseguridad, blue team</span></p>
+   <p class="lead en">I protect endpoints, identities and email for a business group in Santo Domingo, after more than two years of bilingual IT support for U.S. companies. Next stop on the line: malware and vulnerability research.</p>
+   <p class="lead es">Protejo equipos, identidades y correo de un grupo empresarial en Santo Domingo, después de más de dos años de soporte IT bilingüe para empresas de EE. UU. Próxima parada: investigación de malware y vulnerabilidades.</p>
+   <div class="cta">
+    <a class="btn pri" href="mailto:logimanuelmartinez@gmail.com"><span class="en">Email me</span><span class="es">Escríbeme</span></a>
+    <a class="btn" href="#labs"><span class="en">Read my lab notes</span><span class="es">Ver mis laboratorios</span></a>
+    <a class="btn" href="https://github.com/Sc4pt" target="_blank" rel="noopener">GitHub</a>
+   </div>
+   <p class="mail">logimanuelmartinez@gmail.com</p>
+  </div>
+  <aside class="now">
+   <h3><span class="en">On the line right now</span><span class="es">En la línea ahora mismo</span></h3>
+   <ul>
+    <li style="--c:var(--amber)"><b><span class="en">CCDL1 preparation</span><span class="es">Preparación para la CCDL1</span></b><p class="en">Blue team labs on CyberDefenders: SIEM, phishing, endpoint, memory and network forensics.</p><p class="es">Laboratorios blue team en CyberDefenders: SIEM, phishing, endpoint y forense de memoria y de red.</p></li>
+    <li style="--c:var(--green)"><b><span class="en">Reversing practice</span><span class="es">Práctica de reversing</span></b><p class="en">Crackmes in Ghidra and REA, inside an isolated REMnux lab, before moving to real samples.</p><p class="es">Crackmes en Ghidra y REA, dentro de un laboratorio REMnux aislado, antes de pasar a muestras reales.</p></li>
+    <li style="--c:var(--blue)"><b><span class="en">Writing it up</span><span class="es">Documentarlo</span></b><p class="en">Turning each lab into notes on method, without answers or indicators from active labs.</p><p class="es">Convierto cada laboratorio en notas de método, sin respuestas ni indicadores de labs activos.</p></li>
+   </ul>
+  </aside>
+  <figure class="mapbox">
+   <div class="fig" id="mapfig"><svg id="map" role="img" aria-label="Career line from 2022 to today and the next stops"></svg></div>
+   <figcaption class="legend">
+    <span class="k"><i style="--c:var(--green)"></i><span class="en">Training</span><span class="es">Formación</span></span>
+    <span class="k"><i style="--c:var(--blue)"></i><span class="en">IT support</span><span class="es">Soporte IT</span></span>
+    <span class="k"><i style="--c:var(--red)"></i><span class="en">Security operations</span><span class="es">Operaciones de seguridad</span></span>
+    <span class="k"><i class="d"></i><span class="en">Next stops</span><span class="es">Próximas paradas</span></span>
+   </figcaption>
+  </figure>
+ </div>
+</header>
+
+<style>
+.xgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.5fr);gap:28px 56px;align-items:start}
+.xh p{color:var(--mut);margin:14px 0 0;max-width:34ch}
+@media(min-width:900px){.xh{position:sticky;top:96px}}
+@media(max-width:900px){.xgrid{grid-template-columns:minmax(0,1fr)}.xh p{max-width:60ch}}
+.labs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.lab{position:relative;background:var(--bg);border:1px solid var(--rule);border-radius:16px;padding:22px 24px;display:flex;flex-direction:column;transition:border-color .15s}
+.lab:hover{border-color:var(--c)}
+.lab:focus-within{outline:3px solid var(--blue);outline-offset:3px}
+.lh{display:flex;align-items:center;gap:14px}
+.lb{width:44px;height:44px;border-radius:50%;background:var(--c);color:var(--t,#fff);display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
+.lab h3{font-size:21px;line-height:1.15}
+.lab h3 a{color:var(--ink);text-decoration:none}
+.lab h3 a::after{content:"";position:absolute;inset:0;border-radius:16px}
+.lab h3 a:focus-visible{outline:none}
+.lk{font-size:14px;font-weight:700;color:var(--mut);margin:12px 0 0}
+.lab p.sm{margin:6px 0 0;color:var(--mut)}
+.mini{position:relative;display:flex;justify-content:space-between;margin:18px 2px 0;height:18px}
+.mini::before{content:"";position:absolute;left:4px;right:4px;top:5px;height:8px;background:var(--c)}
+.mini i{position:relative;width:18px;height:18px;border-radius:50%;background:var(--bg);border:4px solid var(--ink);box-sizing:border-box}
+.mini i:last-child{background:var(--c)}
+.go{margin-top:auto;padding-top:16px;font-weight:700;color:var(--blue)}
+@media(max-width:760px){.labs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="labs">
+ <div class="wrap xgrid">
+  <div class="xh">
+   <h2><span class="en">Lab notes: how I investigate, step by step</span><span class="es">Laboratorios: cómo investigo, paso a paso</span></h2>
+   <p class="en">Four labs written up as method: what I looked at, the commands I ran, where I got stuck and what I would alert on.</p>
+   <p class="es">Cuatro laboratorios contados como método: qué revisé, los comandos que usé, dónde me trabé y qué alertaría.</p>
+  </div>
+  <div class="labs">
+   <article class="lab" style="--c:var(--red)">
+    <div class="lh"><span class="lb">IR</span><h3><a href="labs/macro-to-cloud-intrusion.html"><span class="en">Tracing an intrusion from a macro document to cloud exfiltration</span><span class="es">De un documento con macros a la exfiltración en la nube</span></a></h3></div>
+    <p class="lk"><span class="en">DFIR, August 2026</span><span class="es">DFIR, agosto de 2026</span></p>
+    <p class="sm en">Macro, encoded PowerShell, a beacon hiding in a system process, credential access and S3 exfiltration, traced through Sysmon, Volatility 3, Wireshark and Splunk.</p>
+    <p class="sm es">Macro, PowerShell codificado, un beacon escondido en un proceso del sistema, acceso a credenciales y exfiltración por S3, seguidos con Sysmon, Volatility 3, Wireshark y Splunk.</p>
+    <div class="mini" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <span class="go"><span class="en">Read the notes →</span><span class="es">Leer las notas →</span></span>
+   </article>
+   <article class="lab" style="--c:var(--amber);--t:#0e1116">
+    <div class="lh"><span class="lb">C2</span><h3><a href="labs/beacon-cookies.html"><span class="en">Reading what a C2 beacon hides in its cookies</span><span class="es">Lo que un beacon de C2 esconde en sus cookies</span></a></h3></div>
+    <p class="lk"><span class="en">Malware traffic, October 2026</span><span class="es">Tráfico de malware, octubre de 2026</span></p>
+    <p class="sm en">Telling a beacon ID from RSA-encrypted metadata by encoding and byte count, with CyberChef and Python, and correcting a wrong explanation of the key exchange.</p>
+    <p class="sm es">Distinguir el ID de un beacon de la metadata cifrada con RSA por su codificación y su tamaño, con CyberChef y Python, y corregir una explicación equivocada del intercambio de llaves.</p>
+    <div class="mini" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <span class="go"><span class="en">Read the notes →</span><span class="es">Leer las notas →</span></span>
+   </article>
+   <article class="lab" style="--c:var(--blue)">
+    <div class="lh"><span class="lb">LX</span><h3><a href="labs/linux-ssh-authlog.html"><span class="en">Following an SSH intrusion through auth.log</span><span class="es">Una intrusión por SSH, leída en auth.log</span></a></h3></div>
+    <p class="lk"><span class="en">Linux log analysis, October 2026</span><span class="es">Logs de Linux, octubre de 2026</span></p>
+    <p class="sm en">From an accepted login to its sshd process, the logind session and a UID 0 backdoor account, using grep alone.</p>
+    <p class="sm es">De un inicio de sesión aceptado a su proceso sshd, la sesión de logind y una cuenta trasera con UID 0, solo con grep.</p>
+    <div class="mini" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <span class="go"><span class="en">Read the notes →</span><span class="es">Leer las notas →</span></span>
+   </article>
+   <article class="lab" style="--c:var(--green)">
+    <div class="lh"><span class="lb">RE</span><h3><a href="labs/malware-lab-remnux.html"><span class="en">An isolated lab for malware analysis and reversing</span><span class="es">Un laboratorio aislado para análisis de malware y reversing</span></a></h3></div>
+    <p class="lk"><span class="en">Home lab, November 2026</span><span class="es">Laboratorio en casa, noviembre de 2026</span></p>
+    <p class="sm en">REMnux on VMware with ufw egress filtering, isolation tests, Ghidra and REA, and the weakness I still need to fix.</p>
+    <p class="sm es">REMnux en VMware con filtrado de salida en ufw, pruebas de aislamiento, Ghidra y REA, y la debilidad que todavía me toca corregir.</p>
+    <div class="mini" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <span class="go"><span class="en">Read the notes →</span><span class="es">Leer las notas →</span></span>
+   </article>
+  </div>
+ </div>
+</section>
+
+<style>
+.job{position:relative;padding:0 0 36px 54px}
+.job::before{content:"";position:absolute;left:15px;top:12px;bottom:-12px;width:10px;background:var(--c)}
+.job:last-child{padding-bottom:0}
+.job:last-child::before{display:none}
+.job::after{content:"";position:absolute;left:8px;top:2px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:5px solid var(--ink);box-sizing:border-box}
+.job.cur::after{border-color:var(--red);box-shadow:0 0 0 5px color-mix(in srgb,var(--red) 22%,transparent)}
+.jh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px}
+.jh h3{font-size:25px}
+.when{font-weight:700;font-size:15px;color:var(--mut);white-space:nowrap}
+.jr{margin:4px 0 10px;font-weight:700;color:var(--c)}
+.job ul{margin:0;padding-left:18px;display:grid;gap:6px;max-width:78ch}
+.job li::marker{color:var(--c)}
+</style>
+<section class="band" id="experience">
+ <div class="wrap xgrid">
+  <div class="xh">
+   <h2><span class="en">From the help desk to security operations</span><span class="es">Del help desk a operaciones de seguridad</span></h2>
+   <p class="en">Four roles since 2023. Support taught me how users and systems break; security is where I put that to work.</p>
+   <p class="es">Cuatro puestos desde 2023. El soporte me enseñó cómo fallan los usuarios y los sistemas; en seguridad pongo eso a trabajar.</p>
+  </div>
+  <div class="jobs">
+   <article class="job cur" style="--c:var(--red)">
+    <div class="jh"><h3>Grupo Bonanza</h3><span class="when"><span class="en">Sep 2026 – present</span><span class="es">sept. 2026 – actualidad</span></span></div>
+    <p class="jr"><span class="en">Cybersecurity Analyst, Santo Domingo</span><span class="es">Analista de Ciberseguridad, Santo Domingo</span></p>
+    <ul class="en">
+     <li>Run the company's EDR/XDR platform: agent rollout to workstations and servers, alert triage, false-positive tuning and USB device-control exceptions.</li>
+     <li>Manage identities and access in Microsoft Entra ID.</li>
+     <li>Handle security incidents from containment through root-cause report and remediation plan.</li>
+     <li>Review firewall events and reports, and manage the email security quarantine: release legitimate mail and report false positives.</li>
+     <li>Run the pilot that moves corporate Android phones to Microsoft Intune, with QR enrollment, compliance policies and apps through Managed Google Play.</li>
+     <li>Built the domain asset inventory from Active Directory, marking online and offline devices for validation with the IT team.</li>
+     <li>Write and send security awareness bulletins to staff on phishing and safe habits.</li>
+    </ul>
+    <ul class="es">
+     <li>Administro la plataforma EDR/XDR de la empresa: instalación del agente en estaciones y servidores, triage de alertas, ajuste de falsos positivos y excepciones de control de dispositivos USB.</li>
+     <li>Gestiono identidades y accesos en Microsoft Entra ID.</li>
+     <li>Atiendo incidentes de seguridad desde la contención hasta el informe de causa raíz y el plan de remediación.</li>
+     <li>Reviso eventos y reportes del firewall y gestiono la cuarentena de seguridad del correo: libero correos legítimos y reporto falsos positivos.</li>
+     <li>Llevo el piloto de migración de los teléfonos Android corporativos a Microsoft Intune, con inscripción por QR, políticas de cumplimiento y apps por Managed Google Play.</li>
+     <li>Levanté el inventario de equipos del dominio desde Active Directory, marcando los equipos en línea y fuera de línea para validarlo con Tecnología.</li>
+     <li>Preparo y envío cápsulas de concienciación en ciberseguridad para el personal, sobre phishing y buenas prácticas.</li>
+    </ul>
+   </article>
+   <article class="job" style="--c:var(--blue)">
+    <div class="jh"><h3>Thryv</h3><span class="when"><span class="en">Dec 2025 – Aug 2026</span><span class="es">dic. 2025 – ago. 2026</span></span></div>
+    <p class="jr"><span class="en">Technical Support Associate (bilingual), U.S., remote</span><span class="es">Technical Support Associate (bilingüe), EE. UU., remoto</span></p>
+    <ul class="en">
+     <li>Phone support in English and Spanish for U.S. customers: access, setup and automations on the CRM platform.</li>
+     <li>Diagnosed email delivery problems and configured SPF, DKIM and DMARC to resolve spoofing cases.</li>
+     <li>Documented every case in Salesforce, prioritized by urgency and within SLA.</li>
+    </ul>
+    <ul class="es">
+     <li>Soporte telefónico en inglés y español a clientes de EE. UU.: accesos, configuración y automatizaciones en la plataforma CRM.</li>
+     <li>Diagnostiqué problemas de entrega de correo y configuré SPF, DKIM y DMARC para resolver casos de suplantación.</li>
+     <li>Documenté cada caso en Salesforce, priorizando por urgencia y cumpliendo los SLA.</li>
+    </ul>
+   </article>
+   <article class="job" style="--c:var(--blue)">
+    <div class="jh"><h3>Pep Boys</h3><span class="when"><span class="en">Oct 2024 – Oct 2025</span><span class="es">oct. 2024 – oct. 2025</span></span></div>
+    <p class="jr"><span class="en">Help Desk Technician L1 (bilingual), U.S.</span><span class="es">Soporte Técnico Help Desk L1 (bilingüe), EE. UU.</span></p>
+    <ul class="en">
+     <li>Resolved about 30 cases a day across Windows, Microsoft 365, hardware, network connectivity and point-of-sale equipment.</li>
+     <li>Managed accounts and access in Active Directory and set up VPN remote access.</li>
+     <li>Logged, prioritized and escalated incidents in Jira within SLA.</li>
+    </ul>
+    <ul class="es">
+     <li>Resolví unos 30 casos diarios de Windows, Microsoft 365, hardware, conectividad de red y equipos de punto de venta.</li>
+     <li>Gestioné cuentas y accesos en Active Directory y configuré acceso remoto por VPN.</li>
+     <li>Registré, prioricé y escalé incidentes en Jira dentro de los SLA.</li>
+    </ul>
+   </article>
+   <article class="job" style="--c:var(--blue)">
+    <div class="jh"><h3>Concentrix</h3><span class="when"><span class="en">Oct 2023 – Jan 2024</span><span class="es">oct. 2023 – ene. 2024</span></span></div>
+    <p class="jr"><span class="en">IT Support / Help Desk, Santo Domingo</span><span class="es">Soporte IT / Help Desk, Santo Domingo</span></p>
+    <ul class="en">
+     <li>Created, changed and removed accounts and security groups in Active Directory; preventive and corrective hardware maintenance.</li>
+     <li>Supported Microsoft 365 (Teams, Outlook, SharePoint) and gave users short talks on security good practices.</li>
+    </ul>
+    <ul class="es">
+     <li>Altas, cambios y bajas de cuentas y grupos de seguridad en Active Directory; mantenimiento preventivo y correctivo de equipos.</li>
+     <li>Soporte de Microsoft 365 (Teams, Outlook, SharePoint) y charlas a usuarios sobre buenas prácticas de seguridad.</li>
+    </ul>
+   </article>
+  </div>
+ </div>
+</section>
+
+<style>
+.plist{display:grid;border-top:2px solid var(--ink)}
+.prow{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 18px;padding:20px 0;border-bottom:1px solid var(--rule)}
+.bd{width:44px;height:44px;border-radius:50%;background:var(--c);color:var(--t,#fff);display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
+.ph{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.ph h3{font-size:21px;line-height:1.15}
+.stt{font-size:13px;font-weight:700;padding:3px 11px;border-radius:14px;border:1.5px solid currentColor;color:var(--mut);white-space:nowrap}
+.prow p{margin:8px 0 0;color:var(--mut);max-width:72ch}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tags span{font-size:13px;font-weight:500;padding:4px 11px;border-radius:14px;background:var(--bg);border:1px solid var(--rule);white-space:nowrap}
+</style>
+<section class="band alt" id="projects">
+ <div class="wrap xgrid">
+  <div class="xh">
+   <h2><span class="en">Side projects that keep me building</span><span class="es">Proyectos personales para seguir construyendo</span></h2>
+   <p class="en">Code I write outside work and outside the labs.</p>
+   <p class="es">Código que escribo fuera del trabajo y de los laboratorios.</p>
+  </div>
+  <div class="plist">
+   <article class="prow" style="--c:var(--amber);--t:#0e1116">
+    <span class="bd">BL</span>
+    <div>
+     <div class="ph"><h3><span class="en">Sn4w Lab Notes, a static blog for writeups</span><span class="es">Sn4w Lab Notes, un blog estático para writeups</span></h3><span class="stt"><span class="en">In progress</span><span class="es">En curso</span></span></div>
+     <p class="en">A small Python generator that turns Markdown lab notes into a static site, with tags, a catalogue of writeups and a GitHub Actions workflow that deploys to GitHub Pages. Every post passes a checklist first: nothing from work, no personal data, defanged indicators, no live samples and each platform's rules on publishing solutions.</p>
+     <p class="es">Un generador pequeño en Python que convierte notas de laboratorio en Markdown en un sitio estático, con etiquetas, catálogo de writeups y un workflow de GitHub Actions que lo publica en GitHub Pages. Cada post pasa antes una lista de control: nada del trabajo, ningún dato personal, indicadores neutralizados, sin muestras vivas y respetando las reglas de cada plataforma sobre publicar soluciones.</p>
+     <div class="tags"><span>Python</span><span>Markdown</span><span>GitHub Actions</span></div>
+    </div>
+   </article>
+   <article class="prow" style="--c:var(--blue)">
+    <span class="bd">PY</span>
+    <div>
+     <div class="ph"><h3><span class="en">Stock research dashboard</span><span class="es">Dashboard de análisis de acciones</span></h3><span class="stt"><span class="en">Built</span><span class="es">Terminado</span></span></div>
+     <p class="en">A Python tool for my own investing research, with a command line and a Streamlit interface, a portfolio tracker and a watchlist that raises alerts. Each ticker gets a score that weighs fundamentals 50%, technicals 30% and sentiment 20%. Data comes from yfinance, with optional Finnhub and Financial Modeling Prep keys.</p>
+     <p class="es">Herramienta en Python para mi propia investigación de inversiones, con línea de comandos e interfaz en Streamlit, seguimiento de portafolio y una watchlist con alertas. Cada acción recibe una puntuación: fundamentales 50 %, técnicos 30 % y sentimiento 20 %. Los datos vienen de yfinance, con llaves opcionales de Finnhub y Financial Modeling Prep.</p>
+     <div class="tags"><span>Python</span><span>Streamlit</span><span>REST APIs</span></div>
+    </div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<style>
+.sk{border-top:2px solid var(--ink)}
+.sr{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:8px 28px;padding:15px 0;border-bottom:1px solid var(--rule);align-items:start}
+.sr h3{font-size:17px;line-height:1.3;display:flex;align-items:center;gap:10px;padding-top:5px}
+.sr h3::before{content:"";width:24px;height:8px;border-radius:2px;background:var(--c);flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{padding:5px 12px;border-radius:16px;border:1.5px solid var(--rule);font-size:15px;white-space:nowrap}
+.chips span span{padding:0;border:0}
+@media(max-width:600px){.sr{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="skills">
+ <div class="wrap xgrid">
+  <div class="xh">
+   <h2><span class="en">Tools, by layer of defence</span><span class="es">Herramientas, por capa de defensa</span></h2>
+   <p class="en">Tools I use at work and in the lab, grouped by where they sit in a defence.</p>
+   <p class="es">Herramientas que uso en el trabajo y en el laboratorio, agrupadas según su lugar en la defensa.</p>
+  </div>
+  <div class="sk">
+   <div class="sr" style="--c:var(--red)"><h3><span class="en">Endpoint and identity</span><span class="es">Endpoint e identidades</span></h3><div class="chips"><span>SentinelOne XDR</span><span>Microsoft Intune</span><span>Entra ID</span><span>Active Directory</span><span>GPO</span><span>Windows Server</span><span>Microsoft 365</span><span>Defender for Office 365</span></div></div>
+   <div class="sr" style="--c:var(--blue)"><h3><span class="en">Network and perimeter</span><span class="es">Redes y perímetro</span></h3><div class="chips"><span>FortiGate</span><span>FortiAnalyzer</span><span>VPN</span><span>TCP/IP</span><span>DNS</span><span>DHCP</span><span>VLAN</span><span>Wi-Fi</span><span>Wireshark</span><span>tshark</span></div></div>
+   <div class="sr" style="--c:var(--amber)"><h3><span class="en">Monitoring and detection</span><span class="es">Monitoreo y detección</span></h3><div class="chips"><span>Splunk (SPL)</span><span>Elastic</span><span>Wazuh</span><span>Sysmon</span><span>MITRE ATT&amp;CK</span></div></div>
+   <div class="sr" style="--c:var(--red)"><h3><span class="en">Forensics and incident response</span><span class="es">Forense y respuesta a incidentes</span></h3><div class="chips"><span>Volatility 3</span><span>Autopsy</span><span>PECmd</span><span>Registry Explorer</span><span>Timeline Explorer</span><span>olevba</span><span>oledump</span><span><span class="en">Velociraptor collections</span><span class="es">Colecciones de Velociraptor</span></span><span>CyberChef</span></div></div>
+   <div class="sr" style="--c:var(--green)"><h3><span class="en">Malware analysis and reversing</span><span class="es">Análisis de malware y reversing</span></h3><div class="chips"><span>REMnux</span><span>Ghidra</span><span>REA</span><span>INetSim</span></div></div>
+   <div class="sr" style="--c:var(--blue)"><h3><span class="en">Vulnerability assessment</span><span class="es">Evaluación de vulnerabilidades</span></h3><div class="chips"><span>Nessus</span><span>Nmap</span><span>Burp Suite</span></div></div>
+   <div class="sr" style="--c:var(--amber)"><h3><span class="en">Email security</span><span class="es">Seguridad de correo</span></h3><div class="chips"><span>SPF</span><span>DKIM</span><span>DMARC</span><span><span class="en">Phishing analysis</span><span class="es">Análisis de phishing</span></span><span><span class="en">Quarantine management</span><span class="es">Gestión de cuarentena</span></span></div></div>
+   <div class="sr" style="--c:var(--red)"><h3><span class="en">Scripting and frameworks</span><span class="es">Scripting y marcos</span></h3><div class="chips"><span>PowerShell</span><span><span class="en">Python (basic)</span><span class="es">Python (básico)</span></span><span>NIST CSF 2.0</span><span>CIS Controls v8.1</span><span>ISO/IEC 27001</span></div></div>
+   <div class="sr" style="--c:var(--green)"><h3><span class="en">Support and ITSM</span><span class="es">Soporte e ITSM</span></h3><div class="chips"><span>Jira</span><span>Salesforce</span><span><span class="en">Phone and remote support</span><span class="es">Soporte telefónico y remoto</span></span><span><span class="en">End-user training</span><span class="es">Capacitación a usuarios</span></span><span><span class="en">Documentation</span><span class="es">Documentación</span></span></div></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.cgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px 48px}
+.cgrid h3{font-size:21px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.cr{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px 18px;padding:13px 0;border-bottom:1px solid var(--rule)}
+.cr .y{font-weight:800;color:var(--c,var(--ink));white-space:nowrap;min-width:5.5em}
+.cr b{display:block;line-height:1.3}
+.cr small{display:block;font-size:15px;color:var(--mut)}
+.nx{margin:16px 0 0;color:var(--mut);font-size:15px}
+.cgrid .side{display:grid;gap:28px;align-content:start}
+@media(max-width:700px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="certs">
+ <div class="wrap xgrid">
+  <div class="xh">
+   <h2><span class="en">Certified, and still studying</span><span class="es">Certificado, y sigo estudiando</span></h2>
+   <p class="en">Credentials earned, the one in progress, and what comes after it.</p>
+   <p class="es">Credenciales obtenidas, la que está en curso y lo que viene después.</p>
+  </div>
+  <div class="cgrid">
+   <div>
+    <h3><span class="en">Certifications</span><span class="es">Certificaciones</span></h3>
+    <div class="cr" style="--c:var(--amt)"><span class="y"><span class="en">In progress</span><span class="es">En curso</span></span><span><b>Certified CyberDefender Level 1 (CCDL1)</b><small>CyberDefenders</small></span></div>
+    <div class="cr" style="--c:var(--red)"><span class="y">2023</span><span><b>Certified in Cybersecurity (CC)</b><small>ISC²</small></span></div>
+    <div class="cr" style="--c:var(--red)"><span class="y">2023</span><span><b>NSE: Security Awareness</b><small>Fortinet</small></span></div>
+    <div class="cr" style="--c:var(--blue)"><span class="y">2022</span><span><b>IT Essentials</b><small>Cisco</small></span></div>
+    <p class="nx en">After CCDL1: an INE certification in threat hunting or incident response (eCTHP or eCIR), then the Fortinet path.</p>
+    <p class="nx es">Después del CCDL1: una certificación de INE en threat hunting o respuesta a incidentes (eCTHP o eCIR) y luego el path de Fortinet.</p>
+   </div>
+   <div class="side">
+    <div>
+     <h3><span class="en">Education</span><span class="es">Educación</span></h3>
+     <div class="cr" style="--c:var(--amt)"><span class="y"><span class="en">In progress</span><span class="es">En curso</span></span><span><b><span class="en">B.S. in Cybersecurity Engineering</span><span class="es">Ingeniería en Ciberseguridad</span></b><small>UNICDA, Santo Domingo</small></span></div>
+     <div class="cr" style="--c:var(--green)"><span class="y">2022 – 2024</span><span><b><span class="en">Associate degree in Information Security</span><span class="es">Técnico Superior en Seguridad de la Información</span></b><small>ITLA</small></span></div>
+    </div>
+    <div>
+     <h3><span class="en">Languages</span><span class="es">Idiomas</span></h3>
+     <div class="cr"><span class="y"><span class="en">Spanish</span><span class="es">Español</span></span><span><b><span class="en">Native</span><span class="es">Nativo</span></b></span></div>
+     <div class="cr"><span class="y"><span class="en">English</span><span class="es">Inglés</span></span><span><b><span class="en">Advanced</span><span class="es">Avanzado</span></b><small><span class="en">Daily support for U.S. customers</span><span class="es">Soporte diario a clientes de EE. UU.</span></small></span></div>
+     <div class="cr"><span class="y"><span class="en">German</span><span class="es">Alemán</span></span><span><b><span class="en">Learning</span><span class="es">Aprendiendo</span></b><small><span class="en">Weekly classes since 2026</span><span class="es">Clases semanales desde 2026</span></small></span></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.contact{background:#0a5cff;color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.contact h2{color:#fff}
+.contact p{margin:14px 0 0;font-size:17px;color:#dfe8ff;max-width:52ch}
+.addr{font-size:clamp(22px,3.4vw,38px);font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere;margin:0 0 16px;line-height:1.15}
+.contact .btn{border-color:#fff;color:#fff}
+.contact .btn.pri{background:#fff;color:#0a5cff}
+.contact a:focus-visible,.contact button:focus-visible{outline-color:#fff}
+#copy .ok,#copy .x{display:none}
+#copy.done .d,#copy.fail .d{display:none}
+#copy.done .ok,#copy.fail .x{display:inline}
+@media(max-width:800px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+.foot{padding:22px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px solid var(--rule)}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+.foot a{color:var(--mut)}
+</style>
+<section class="band contact" id="contact">
+ <div class="wrap">
+  <div>
+   <h2><span class="en">Open to cybersecurity and IT roles</span><span class="es">Disponible para puestos de ciberseguridad e IT</span></h2>
+   <p class="en">On-site in Santo Domingo or remote. Write to me in English or Spanish.</p>
+   <p class="es">Presencial en Santo Domingo o remoto. Escríbeme en español o inglés.</p>
+  </div>
+  <div>
+   <p class="addr">logimanuelmartinez@gmail.com</p>
+   <div class="cta">
+    <a class="btn pri" href="mailto:logimanuelmartinez@gmail.com"><span class="en">Write an email</span><span class="es">Enviar un correo</span></a>
+    <button class="btn" type="button" id="copy"><span class="d"><span class="en">Copy address</span><span class="es">Copiar dirección</span></span><span class="ok"><span class="en">Copied</span><span class="es">Copiada</span></span><span class="x"><span class="en">Select the address above</span><span class="es">Selecciona la dirección</span></span></button>
+    <a class="btn" href="https://cyberdefenders.org/p/Sn4w/" target="_blank" rel="noopener">CyberDefenders</a>
+    <a class="btn" href="https://github.com/Sc4pt" target="_blank" rel="noopener">GitHub</a>
+   </div>
+  </div>
+ </div>
+</section>
+<footer class="foot">
+ <div class="wrap">
+  <span>© 2026 Logi Manuel Martínez</span>
+  <span><span class="en">Santo Domingo, Dominican Republic</span><span class="es">Santo Domingo, República Dominicana</span></span>
+  <a href="https://github.com/Sc4pt">github.com/Sc4pt</a>
+  <a href="#top"><span class="en">Back to top</span><span class="es">Volver arriba</span></a>
+ </div>
+</footer>
+
+<script>
+{
+const root=document.documentElement;
+const C={green:'var(--green)',blue:'var(--blue)',red:'var(--red)',amber:'var(--amber)'};
+const T={green:'var(--green)',blue:'var(--blue)',red:'var(--red)',amber:'var(--amt)'};
+const S=[
+ {y:'2022',c:'green',t:'ITLA & Cisco',en:'Information security studies',es:'Seguridad de la información'},
+ {y:'2023',c:'blue',t:'Concentrix',en:'IT support, help desk',es:'Soporte IT, help desk'},
+ {y:'2024',c:'blue',t:'Pep Boys',en:'Help desk L1, bilingual',es:'Help desk L1, bilingüe'},
+ {y:'2025',c:'blue',t:'Thryv',en:'Technical support',es:'Soporte técnico'},
+ {y:'2026',c:'red',t:'Grupo Bonanza',en:'Cybersecurity analyst',es:'Analista de ciberseguridad',now:1},
+ {y:{en:'Next',es:'Próximo'},c:'amber',t:'CCDL1',en:'Blue team certification',es:'Certificación blue team',f:1},
+ {y:{en:'Goal',es:'Meta'},c:'amber',t:{en:'Research',es:'Investigación'},en:'Malware & vulnerabilities',es:'Malware y vulnerabilidades',f:1}
+];
+const L=()=>root.lang==='es'?'es':'en';
+const tx=v=>typeof v==='object'?v[L()]:v;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const svg=document.getElementById('map');
+const fig=document.getElementById('mapfig');
+let lastW=0;
+const dot=(x,y,s)=>s.now
+ ?`<circle class="pulse" cx="${x}" cy="${y}" r="14" fill="none" stroke="var(--red)" stroke-width="3"/><circle cx="${x}" cy="${y}" r="14" fill="var(--bg)" stroke="var(--red)" stroke-width="5"/><circle cx="${x}" cy="${y}" r="5" fill="var(--red)"/>`
+ :`<circle cx="${x}" cy="${y}" r="9" fill="var(--bg)" stroke="${s.f?'var(--amber)':'var(--ink)'}" stroke-width="4"${s.f?' stroke-dasharray="4 3"':''}/>`;
+const seg=(d,s)=>`<path d="${d}" fill="none" stroke="${C[s.c]}" stroke-width="10" stroke-linejoin="round"${s.f?' stroke-dasharray="14 8"':''}/>`;
+function horiz(W){
+ const n=S.length,mx=18,sp=(W-2*mx)/(n-1),dy=Math.min(56,sp*.4),H=262,ya=(H-(158+dy))/2+82,yb=ya+dy;
+ const P=S.map((s,i)=>({x:mx+i*sp,y:i%2?yb:ya,up:i%2===0}));
+ let a='',b='',c='';
+ for(let i=0;i<n-1;i++){const p=P[i],q=P[i+1],m=(p.x+q.x)/2,d=Math.abs(q.y-p.y);a+=seg(`M${p.x} ${p.y}H${m-d/2}L${m+d/2} ${q.y}H${q.x}`,S[i])}
+ P.forEach((p,i)=>{const s=S[i],anc=i===0?'start':i===n-1?'end':'middle',x=i===0?p.x-10:i===n-1?p.x+10:p.x,y0=p.up?p.y-(s.now?66:58):p.y+36;
+  b+=dot(p.x,p.y,s);
+  c+=`<text class="lab" x="${x}" y="${y0}" text-anchor="${anc}"><tspan class="yr" fill="${T[s.c]}">${esc(tx(s.y))}</tspan><tspan class="tt" x="${x}" dy="20">${esc(tx(s.t))}</tspan><tspan class="sb" x="${x}" dy="19">${esc(s[L()])}</tspan></text>`});
+ return{H,html:a+b+c};
+}
+function vert(){
+ const n=S.length,g=74,H=(n-1)*g+58,x=22;let a='',b='',c='';
+ for(let i=0;i<n-1;i++){const y=26+i*g;a+=seg(`M${x} ${y}V${y+g}`,S[i])}
+ S.forEach((s,i)=>{const y=26+i*g;b+=dot(x,y,s);c+=`<text x="54" y="${y-1}"><tspan class="yr" fill="${T[s.c]}">${esc(tx(s.y))}</tspan><tspan class="tt" dx="9">${esc(tx(s.t))}</tspan><tspan class="sb" x="54" dy="20">${esc(s[L()])}</tspan></text>`});
+ return{H,html:a+b+c};
+}
+function fits(W){
+ const r=[...svg.querySelectorAll('.lab')].map(e=>e.getBBox());
+ for(const q of r){if(q.x<0||q.x+q.width>W)return false}
+ for(let i=0;i<r.length;i++)for(let j=i+1;j<r.length;j++){const p=r[i],q=r[j];if(p.x<q.x+q.width+12&&q.x<p.x+p.width+12&&p.y<q.y+q.height&&q.y<p.y+p.height)return false}
+ return true;
+}
+function draw(force){
+ const W=fig.clientWidth;if(!W||(!force&&W===lastW))return;lastW=W;
+ let r=horiz(W);svg.setAttribute('viewBox',`0 0 ${W} ${r.H}`);svg.innerHTML=r.html;
+ if(W<560||!fits(W)){r=vert();svg.setAttribute('viewBox',`0 0 ${W} ${r.H}`);svg.innerHTML=r.html}
+ fig.style.height=r.H+'px';
+}
+const mapObs=new ResizeObserver(()=>draw(false));
+mapObs.observe(fig);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>draw(true));
+const btns=[...document.querySelectorAll('.lang button')];
+function setLang(l,save){
+ root.lang=l;
+ btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===l)));
+ if(save){try{localStorage.setItem('lmm-lang',l)}catch(e){}}
+ draw(true);
+}
+btns.forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l,true)));
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h==='es'||h==='en')setLang(h,false)});
+setLang(L(),false);
+const cp=document.getElementById('copy');
+cp.addEventListener('click',async()=>{
+ cp.classList.remove('done','fail');
+ try{await navigator.clipboard.writeText('logimanuelmartinez@gmail.com');cp.classList.add('done')}catch(e){cp.classList.add('fail')}
+ setTimeout(()=>cp.classList.remove('done','fail'),2200);
+});
+}
+</script>
+</body>
+</html>

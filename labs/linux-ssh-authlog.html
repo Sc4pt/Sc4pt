@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSH intrusion in auth.log</title>
+<meta name="claude:search" content="A lab notes page from a cybersecurity portfolio about following an SSH intrusion on a Linux server through its authentication log. It shows how to go from an accepted login to the sshd process, the logind session and a backdoor account, how to read ISO 8601 timestamps, what went wrong and what to alert on, with grep commands to copy. Styled like a metro line, with an English and Spanish switch. Also known as a Linux log analysis or CTF writeup.">
+<meta name="description" content="Lab notes: tracing an SSH login to its session ID and a root backdoor account in a Linux authentication log.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Following an SSH intrusion through auth.log">
+<meta property="og:description" content="Lab notes: tracing an SSH login to its session ID and a root backdoor account in a Linux authentication log.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23d81f18'/%3E%3Ctext x='32' y='41' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='white' text-anchor='middle'%3ELM%3C/text%3E%3C/svg%3E">
+<script>{let l=location.hash.slice(1);if(l!=='es'&&l!=='en'){try{l=localStorage.getItem('lmm-lang')}catch(e){l=null}}if(l!=='es'&&l!=='en'){l=(navigator.language||'').toLowerCase().startsWith('es')?'es':'en'}document.documentElement.lang=l}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/lab.css">
+</head>
+<body style="--c:var(--blue)">
+<nav class="nav" aria-label="Main">
+ <div class="wrap">
+  <a class="logo" href="../index.html#labs"><i>LM</i><span class="en">Back to the portfolio</span><span class="es">Volver al portafolio</span></a>
+  <div class="lang" role="group" aria-label="Language"><button type="button" id="lang-en" data-l="en" aria-pressed="true">EN</button><button type="button" id="lang-es" data-l="es" aria-pressed="false">ES</button></div>
+ </div>
+</nav>
+
+<header class="band head">
+ <div class="wrap">
+  <p class="kind"><span class="bd">LX</span><span class="en">Lab notes, Linux log analysis</span><span class="es">Notas de laboratorio, análisis de logs en Linux</span></p>
+  <h1><span class="en">Following an SSH intrusion through auth.log</span><span class="es">Una intrusión por SSH, leída en auth.log</span></h1>
+  <p class="lead en">A Linux server, one authentication log and a handful of grep commands. Each line led to the next: the login, the sshd process that handled it, the session it opened and the root-level account the attacker left behind.</p>
+  <p class="lead es">Un servidor Linux, un log de autenticación y unos cuantos comandos de grep. Cada línea llevaba a la siguiente: el inicio de sesión, el proceso sshd que lo atendió, la sesión que abrió y la cuenta con privilegios de root que dejó el atacante.</p>
+  <dl class="meta">
+   <div><dt><span class="en">When</span><span class="es">Cuándo</span></dt><dd><span class="en">October 2026</span><span class="es">Octubre de 2026</span></dd></div>
+   <div><dt><span class="en">Setting</span><span class="es">Contexto</span></dt><dd><span class="en">CTF-style challenge</span><span class="es">Reto tipo CTF</span></dd></div>
+   <div><dt><span class="en">Tools</span><span class="es">Herramientas</span></dt><dd>grep, zgrep, journalctl</dd></div>
+   <div><dt>ATT&amp;CK</dt><dd>T1021.004, T1078, T1136.001</dd></div>
+  </dl>
+  <ol class="route" style="--n:5">
+   <li><span class="en">Login</span><span class="es">Inicio de sesión</span><small>Accepted</small></li>
+   <li><span class="en">Process</span><span class="es">Proceso</span><small>sshd[PID]</small></li>
+   <li><span class="en">Session</span><span class="es">Sesión</span><small>systemd-logind</small></li>
+   <li><span class="en">Backdoor</span><span class="es">Puerta trasera</span><small>useradd</small></li>
+   <li><span class="en">Timeline</span><span class="es">Línea de tiempo</span><small>ISO 8601</small></li>
+  </ol>
+ </div>
+</header>
+
+<main class="band">
+ <div class="wrap body">
+  <section>
+   <h2><span class="en">How I worked through it</span><span class="es">Cómo lo trabajé</span></h2>
+   <div class="stages">
+    <div class="st">
+     <h3><span class="en">Find the successful login</span><span class="es">Encontrar el inicio de sesión exitoso</span></h3>
+     <p class="en"><code>Accepted</code> lines are the logins that worked. Each one carries the source address and, in brackets, the PID of the sshd process that handled it. That PID is the thread to pull.</p>
+     <p class="es">Las líneas con <code>Accepted</code> son los inicios de sesión que funcionaron. Cada una trae la dirección de origen y, entre corchetes, el PID del proceso sshd que lo atendió. Ese PID es el hilo del que hay que tirar.</p>
+     <div class="code"><button type="button"><span class="en">Copy</span><span class="es">Copiar</span></button><pre>grep "Accepted" /var/log/auth.log</pre></div>
+    </div>
+    <div class="st">
+     <h3><span class="en">Tie the login to a session</span><span class="es">Unir el inicio de sesión con una sesión</span></h3>
+     <p class="en">Grepping for that PID shows <code>pam_unix(sshd:session): session opened</code>, and right after it systemd-logind writes <code>New session N of user ...</code>. That number is the session ID. Following the PID instead of the time avoids mixing up logins that happened in the same second.</p>
+     <p class="es">Al buscar ese PID aparece <code>pam_unix(sshd:session): session opened</code>, y justo después systemd-logind escribe <code>New session N of user ...</code>. Ese número es el ID de sesión. Seguir el PID en vez de la hora evita confundir inicios de sesión que ocurrieron en el mismo segundo.</p>
+     <div class="code"><button type="button"><span class="en">Copy</span><span class="es">Copiar</span></button><pre>grep -E "sshd\[&lt;PID&gt;\]|New session" /var/log/auth.log</pre></div>
+    </div>
+    <div class="st">
+     <h3><span class="en">Find what the attacker left</span><span class="es">Encontrar lo que dejó el atacante</span></h3>
+     <p class="en"><code>useradd</code> logs every account it creates as <code>new user: name=..., UID=..., GID=...</code>. An account created with UID 0 is root under another name, which makes it a backdoor even if nobody ever uses <code>sudo</code>.</p>
+     <p class="es"><code>useradd</code> registra cada cuenta que crea como <code>new user: name=..., UID=..., GID=...</code>. Una cuenta creada con UID 0 es root con otro nombre, así que es una puerta trasera aunque nadie use <code>sudo</code>.</p>
+     <div class="code"><button type="button"><span class="en">Copy</span><span class="es">Copiar</span></button><pre>grep -i "new user" /var/log/auth.log
+grep -i "useradd" /var/log/auth.log</pre></div>
+    </div>
+    <div class="st">
+     <h3><span class="en">Read the timestamp properly</span><span class="es">Leer bien la marca de tiempo</span></h3>
+     <p class="en">This log used ISO 8601 timestamps, journald style, with microseconds and a UTC offset. The answer wanted minutes only, so I cut it with a regular expression instead of by eye.</p>
+     <p class="es">Este log usaba marcas de tiempo ISO 8601, al estilo de journald, con microsegundos y desfase de UTC. La respuesta pedía solo hasta los minutos, así que la recorté con una expresión regular en vez de a ojo.</p>
+     <div class="code"><button type="button"><span class="en">Copy</span><span class="es">Copiar</span></button><pre>grep -i "new user" /var/log/auth.log | grep -oE "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}"</pre></div>
+    </div>
+   </div>
+  </section>
+
+  <section>
+   <h2><span class="en">What tripped me up</span><span class="es">Dónde me trabé</span></h2>
+   <div class="trip">
+    <div><b><span class="en">My first grep came back empty</span><span class="es">Mi primer grep no devolvió nada</span></b><p class="en">Now I check three things before anything else: case (<code>-i</code>), where the file really is (a challenge copy may sit in the working folder, and RHEL-family systems use <code>/var/log/secure</code>), and whether the exact string exists (fall back to the binary name, <code>useradd</code>).</p><p class="es">Ahora reviso tres cosas antes que nada: mayúsculas (<code>-i</code>), dónde está el archivo de verdad (en un reto puede estar en la carpeta actual, y la familia RHEL usa <code>/var/log/secure</code>) y si el texto exacto existe (si no, busco por el nombre del binario, <code>useradd</code>).</p></div>
+    <div><b><span class="en">Reading the offset</span><span class="es">Leer el desfase</span></b><p class="en"><code>+00:00</code> means the time is UTC. In my own time zone (UTC−4) the same event happened four hours earlier, which matters as soon as logs from different machines meet in one timeline.</p><p class="es"><code>+00:00</code> significa que la hora está en UTC. En mi zona horaria (UTC−4) el mismo evento ocurrió cuatro horas antes, y eso importa en cuanto se juntan logs de varias máquinas en una misma línea de tiempo.</p></div>
+    <div><b><span class="en">Logs rotate</span><span class="es">Los logs rotan</span></b><p class="en">On a real server the interesting lines may already be in a compressed file, or only in the journal.</p><p class="es">En un servidor real las líneas que importan pueden estar ya en un archivo comprimido, o solo en el journal.</p></div>
+   </div>
+   <div class="code"><button type="button"><span class="en">Copy</span><span class="es">Copiar</span></button><pre>zgrep "New session" /var/log/auth.log.*.gz
+journalctl -u ssh --grep "Accepted|New session"</pre></div>
+  </section>
+
+  <section>
+   <h2><span class="en">What I would alert on</span><span class="es">Qué alertaría</span></h2>
+   <div class="det">
+    <div><b><span class="en">A new account with UID 0</span><span class="es">Una cuenta nueva con UID 0</span></b><p class="en">Any <code>useradd</code> or <code>usermod</code> that results in UID 0 other than root itself.</p><p class="es">Cualquier <code>useradd</code> o <code>usermod</code> que deje un UID 0 distinto de root.</p></div>
+    <div><b><span class="en">Root logging in over SSH</span><span class="es">Root entrando por SSH</span></b><p class="en">An <code>Accepted</code> line for root from outside the admin network; <code>PermitRootLogin no</code> should make this impossible.</p><p class="es">Una línea <code>Accepted</code> para root desde fuera de la red de administración; con <code>PermitRootLogin no</code> no debería pasar nunca.</p></div>
+   </div>
+  </section>
+
+  <p class="note en">The challenge's name, its questions, answers, addresses and account names are left out on purpose; these notes are about method.</p>
+  <p class="note es">El nombre del reto, sus preguntas, respuestas, direcciones y nombres de cuentas quedan fuera a propósito; estas notas son sobre el método.</p>
+  <nav class="next" aria-label="More lab notes"><a href="beacon-cookies.html"><span class="en">Previous: decoding beacon cookies</span><span class="es">Anterior: cookies de un beacon</span></a><a href="malware-lab-remnux.html"><span class="en">Next: an isolated malware lab</span><span class="es">Siguiente: un laboratorio aislado</span></a></nav>
+ </div>
+</main>
+<footer class="foot"><div class="wrap"><span>© 2026 Logi Manuel Martínez</span><a href="https://github.com/Sc4pt">github.com/Sc4pt</a></div></footer>
+<script src="../assets/lang.js"></script>
+</body>
+</html>
