@@ -8,10 +8,10 @@ Cybersecurity analyst on the blue team, based in Santo Domingo, Dominican Republ
 
 | Lab | Area | What it covers |
 |---|---|---|
-| [Tracing an intrusion from a macro document to cloud exfiltration](https://sc4pt.github.io/Sc4pt/labs/macro-to-cloud-intrusion.html) | DFIR | olevba, Sysmon, PECmd, Registry Explorer, Volatility 3, Wireshark, Splunk, CloudTrail |
-| [Reading what a C2 beacon hides in its cookies](https://sc4pt.github.io/Sc4pt/labs/beacon-cookies.html) | Malware traffic | URL-safe Base64, RSA block sizes, CyberChef, hashing pitfalls |
-| [Following an SSH intrusion through auth.log](https://sc4pt.github.io/Sc4pt/labs/linux-ssh-authlog.html) | Linux logs | sshd PIDs, logind sessions, UID 0 backdoor accounts, ISO 8601 |
-| [An isolated lab for malware analysis and reversing](https://sc4pt.github.io/Sc4pt/labs/malware-lab-remnux.html) | Home lab | REMnux, VMware, ufw egress filtering, Ghidra, REA |
+| [Tracing an intrusion from a macro document to cloud exfiltration](https://sc4pt.github.io/Sc4pt/#lab-macro-to-cloud-intrusion) | DFIR | olevba, Sysmon, PECmd, Registry Explorer, Volatility 3, Wireshark, Splunk, CloudTrail |
+| [Reading what a C2 beacon hides in its cookies](https://sc4pt.github.io/Sc4pt/#lab-beacon-cookies) | Malware traffic | URL-safe Base64, RSA block sizes, CyberChef, hashing pitfalls |
+| [Following an SSH intrusion through auth.log](https://sc4pt.github.io/Sc4pt/#lab-linux-ssh-authlog) | Linux logs | sshd PIDs, logind sessions, UID 0 backdoor accounts, ISO 8601 |
+| [An isolated lab for malware analysis and reversing](https://sc4pt.github.io/Sc4pt/#lab-malware-lab-remnux) | Home lab | REMnux, VMware, ufw egress filtering, Ghidra, REA |
 
 Lab names, questions, answers and indicators from training platforms are left out on purpose: the notes are about method.
 

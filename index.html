@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Logi Manuel Martínez</title>
-<meta name="claude:search" content="A personal portfolio website for a cybersecurity analyst, laid out like a metro map. A career line of stations runs across the top, followed by blue team lab notes that open as their own pages, work experience, personal projects, skills, certifications and a contact band, with an English and Spanish switch. Also known as a resume site, CV page or personal homepage.">
+<meta name="claude:search" content="A personal portfolio website for a cybersecurity analyst, laid out like a metro map. A career line of stations runs across the top, followed by blue team lab notes that open inside the page with commands to copy, work experience, personal projects, skills, certifications and a contact band, with an English and Spanish switch. Also known as a resume site, CV page or personal homepage.">
 <meta name="description" content="Logi Manuel Martínez, cybersecurity analyst in Santo Domingo. Blue team, endpoint and identity security, bilingual IT support.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Logi Manuel Martínez, cybersecurity analyst">
@@ -14,7 +14,7 @@
 <script>{let l=location.hash.slice(1);if(l!=='es'&&l!=='en'){try{l=localStorage.getItem('lmm-lang')}catch(e){l=null}}if(l!=='es'&&l!=='en'){l=(navigator.language||'').toLowerCase().startsWith('es')?'es':'en'}document.documentElement.lang=l}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: a personal website for recruiters, confident and tidy
    IDEA a metro line map: the career runs as one line with stations, each section is a stop on it
@@ -22,7 +22,7 @@
    COLOUR white ground, black ink, line colours red, blue, amber, green; night #0e1116
    TYPE Figtree 800 for names and headings, Figtree for text
    LAYOUT laptop: name left, current work right, map full width beneath; phone: name, map, current work */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#0e1116,#f1f3f6);--mut:light-dark(#4b5360,#a9b1be);--rule:light-dark(#e2e5ea,#2a313c);--soft:light-dark(#f3f5f8,#161b23);--red:light-dark(#d81f18,#ff5a52);--blue:light-dark(#0a5cff,#5b93ff);--amber:#ffb400;--amt:light-dark(#9a6500,#ffc940);--green:light-dark(#00924f,#2fc47d)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#0e1116,#f1f3f6);--mut:light-dark(#4b5360,#a9b1be);--rule:light-dark(#e2e5ea,#2a313c);--soft:light-dark(#f3f5f8,#161b23);--red:light-dark(#d81f18,#ff5a52);--blue:light-dark(#0a5cff,#5b93ff);--amber:#ffb400;--amt:light-dark(#9a6500,#ffc940);--green:light-dark(#00924f,#2fc47d);--code:light-dark(#f4f6f9,#121720)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:76px;scroll-behavior:smooth}
@@ -71,6 +71,7 @@ html[lang=es] .en,html[lang=en] .es{display:none!important}
  </div>
 </nav>
 
+<div id="home">
 <style>
 .hero{padding-bottom:clamp(24px,3vw,40px)}
 .hgrid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);grid-template-areas:"i n" "m m";gap:28px 56px}
@@ -172,7 +173,7 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:ro
   </div>
   <div class="labs">
    <article class="lab" style="--c:var(--red)">
-    <div class="lh"><span class="lb">IR</span><h3><a href="labs/macro-to-cloud-intrusion.html"><span class="en">Tracing an intrusion from a macro document to cloud exfiltration</span><span class="es">De un documento con macros a la exfiltración en la nube</span></a></h3></div>
+    <div class="lh"><span class="lb">IR</span><h3><a href="#lab-macro-to-cloud-intrusion"><span class="en">Tracing an intrusion from a macro document to cloud exfiltration</span><span class="es">De un documento con macros a la exfiltración en la nube</span></a></h3></div>
     <p class="lk"><span class="en">DFIR, August 2026</span><span class="es">DFIR, agosto de 2026</span></p>
     <p class="sm en">Macro, encoded PowerShell, a beacon hiding in a system process, credential access and S3 exfiltration, traced through Sysmon, Volatility 3, Wireshark and Splunk.</p>
     <p class="sm es">Macro, PowerShell codificado, un beacon escondido en un proceso del sistema, acceso a credenciales y exfiltración por S3, seguidos con Sysmon, Volatility 3, Wireshark y Splunk.</p>
@@ -180,7 +181,7 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:ro
     <span class="go"><span class="en">Read the notes →</span><span class="es">Leer las notas →</span></span>
    </article>
    <article class="lab" style="--c:var(--amber);--t:#0e1116">
-    <div class="lh"><span class="lb">C2</span><h3><a href="labs/beacon-cookies.html"><span class="en">Reading what a C2 beacon hides in its cookies</span><span class="es">Lo que un beacon de C2 esconde en sus cookies</span></a></h3></div>
+    <div class="lh"><span class="lb">C2</span><h3><a href="#lab-beacon-cookies"><span class="en">Reading what a C2 beacon hides in its cookies</span><span class="es">Lo que un beacon de C2 esconde en sus cookies</span></a></h3></div>
     <p class="lk"><span class="en">Malware traffic, October 2026</span><span class="es">Tráfico de malware, octubre de 2026</span></p>
     <p class="sm en">Telling a beacon ID from RSA-encrypted metadata by encoding and byte count, with CyberChef and Python, and correcting a wrong explanation of the key exchange.</p>
     <p class="sm es">Distinguir el ID de un beacon de la metadata cifrada con RSA por su codificación y su tamaño, con CyberChef y Python, y corregir una explicación equivocada del intercambio de llaves.</p>
@@ -188,7 +189,7 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:ro
     <span class="go"><span class="en">Read the notes →</span><span class="es">Leer las notas →</span></span>
    </article>
    <article class="lab" style="--c:var(--blue)">
-    <div class="lh"><span class="lb">LX</span><h3><a href="labs/linux-ssh-authlog.html"><span class="en">Following an SSH intrusion through auth.log</span><span class="es">Una intrusión por SSH, leída en auth.log</span></a></h3></div>
+    <div class="lh"><span class="lb">LX</span><h3><a href="#lab-linux-ssh-authlog"><span class="en">Following an SSH intrusion through auth.log</span><span class="es">Una intrusión por SSH, leída en auth.log</span></a></h3></div>
     <p class="lk"><span class="en">Linux log analysis, October 2026</span><span class="es">Logs de Linux, octubre de 2026</span></p>
     <p class="sm en">From an accepted login to its sshd process, the logind session and a UID 0 backdoor account, using grep alone.</p>
     <p class="sm es">De un inicio de sesión aceptado a su proceso sshd, la sesión de logind y una cuenta trasera con UID 0, solo con grep.</p>
@@ -196,7 +197,7 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:ro
     <span class="go"><span class="en">Read the notes →</span><span class="es">Leer las notas →</span></span>
    </article>
    <article class="lab" style="--c:var(--green)">
-    <div class="lh"><span class="lb">RE</span><h3><a href="labs/malware-lab-remnux.html"><span class="en">An isolated lab for malware analysis and reversing</span><span class="es">Un laboratorio aislado para análisis de malware y reversing</span></a></h3></div>
+    <div class="lh"><span class="lb">RE</span><h3><a href="#lab-malware-lab-remnux"><span class="en">An isolated lab for malware analysis and reversing</span><span class="es">Un laboratorio aislado para análisis de malware y reversing</span></a></h3></div>
     <p class="lk"><span class="en">Home lab, November 2026</span><span class="es">Laboratorio en casa, noviembre de 2026</span></p>
     <p class="sm en">REMnux on VMware with ufw egress filtering, isolation tests, Ghidra and REA, and the weakness I still need to fix.</p>
     <p class="sm es">REMnux en VMware con filtrado de salida en ufw, pruebas de aislamiento, Ghidra y REA, y la debilidad que todavía me toca corregir.</p>
@@ -447,6 +448,457 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:ro
   </div>
  </div>
 </section>
+</div>
+
+<style>
+/* lab notes: each lab is one metro line in its own colour, opened inside this page */
+[hidden]{display:none!important}
+.labview{font-size:17px;line-height:1.6}
+.labview .head{border-bottom:1px solid var(--rule)}
+.labview .back{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:-8px 0 10px;font-weight:700;color:var(--blue);text-decoration:none}
+.labview .kind{display:flex;align-items:center;gap:12px;margin:0 0 16px;font-weight:700;color:var(--mut)}
+.labview .bd{width:44px;height:44px;border-radius:50%;background:var(--c);color:var(--t,#fff);display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
+.labview .lt{font-size:clamp(34px,5vw,54px);max-width:22ch}
+.labview .lead{font-size:19px;color:var(--mut);max-width:64ch;margin:14px 0 0}
+.labview .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:12px 28px;margin:26px 0 0;padding:16px 0 0;border-top:2px solid var(--ink)}
+.labview .meta div{display:grid;gap:2px;align-content:start}
+.labview .meta dt{font-size:14px;color:var(--mut)}
+.labview .meta dd{margin:0;font-weight:700;font-size:16px;line-height:1.35}
+.labview .route{list-style:none;margin:34px 0 4px;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);position:relative}
+.labview .route::before{content:"";position:absolute;top:11px;height:10px;left:calc(50% / var(--n));right:calc(50% / var(--n));background:var(--c)}
+.labview .route li{position:relative;text-align:center;padding:40px 6px 0;font-weight:700;font-size:15px;line-height:1.25}
+.labview .route li::before{content:"";position:absolute;top:0;left:50%;margin-left:-16px;width:32px;height:32px;border-radius:50%;background:var(--bg);border:5px solid var(--ink);box-sizing:border-box}
+.labview .route li:last-child::before{background:var(--c)}
+.labview .route small{display:block;font-weight:400;font-size:14px;color:var(--mut);margin-top:2px}
+@media(max-width:700px){.labview .route{grid-auto-flow:row;grid-auto-columns:auto;gap:14px;margin-top:26px}.labview .route::before{top:16px;bottom:16px;left:11px;right:auto;width:10px;height:auto}.labview .route li{text-align:left;padding:4px 0 0 48px;min-height:32px}.labview .route li::before{left:0;margin-left:0}}
+.labview .body{display:grid;grid-template-columns:minmax(0,1fr);gap:44px}
+.labview .body>*{max-width:860px}
+.labview .body h2{font-size:clamp(26px,3vw,34px);margin-bottom:16px}
+.labview .body p{margin:0 0 14px}
+.labview .body ul{margin:0;padding-left:20px;display:grid;gap:8px}
+.labview .st{position:relative;padding:0 0 30px 54px}
+.labview .st::before{content:"";position:absolute;left:15px;top:12px;bottom:-12px;width:10px;background:var(--c)}
+.labview .st:last-child{padding-bottom:0}
+.labview .st:last-child::before{display:none}
+.labview .st::after{content:"";position:absolute;left:8px;top:2px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:5px solid var(--ink);box-sizing:border-box}
+.labview .st h3{font-size:21px;margin:0 0 8px}
+.labview .st p:last-child{margin-bottom:0}
+.labview .code{position:relative;margin:10px 0 14px}
+.labview .code pre{margin:0;background:var(--code);border:1px solid var(--rule);border-radius:12px;padding:16px 18px;padding-right:84px;overflow-x:auto;font:14px/1.55 "JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.labview .code button{position:absolute;top:8px;right:8px;font:inherit;font-size:13px;font-weight:700;min-height:34px;padding:0 12px;border-radius:17px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.labview .code button.ok{border-color:var(--green);color:var(--green)}
+.labview code{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;overflow-wrap:anywhere}
+.labview p code,.labview li code,.labview td code{background:var(--code);padding:1px 6px;border-radius:5px}
+.labview .scroll{overflow-x:auto}
+.labview table{border-collapse:collapse;width:100%;font-size:16px}
+.labview th,.labview td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.labview th{font-size:14px;color:var(--mut);font-weight:700;border-bottom:2px solid var(--ink)}
+.labview .trip{display:grid;gap:12px}
+.labview .trip div{border:1px solid var(--rule);border-radius:14px;padding:14px 18px;background:var(--soft)}
+.labview .trip b{display:block;margin-bottom:2px}
+.labview .trip p{margin:0;color:var(--mut);font-size:16px}
+.labview .det{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.labview .det div{border-top:4px solid var(--c);padding-top:10px}
+.labview .det b{display:block;line-height:1.3;margin-bottom:4px}
+.labview .det p{margin:0;font-size:16px;color:var(--mut)}
+@media(max-width:640px){.labview .det{grid-template-columns:minmax(0,1fr)}}
+.labview .note{font-size:15px;color:var(--mut);border-top:1px solid var(--rule);padding-top:16px}
+.labview .next{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;border-top:2px solid var(--ink);padding-top:18px}
+.labview .next a{font-weight:700;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;color:var(--blue)}
+@media(max-width:600px){.labview table{font-size:14px}.labview th,.labview td{padding:8px 8px 8px 0}}
+</style>
+<article class="labview" id="lab-macro-to-cloud-intrusion" data-title="Macro to cloud intrusion" style="--c:var(--red)" hidden>
+<header class="band head">
+ <div class="wrap">
+  <a class="back" href="#labs">← <span class="en">All lab notes</span><span class="es">Todos los laboratorios</span></a>
+  <p class="kind"><span class="bd">IR</span><span class="en">Lab notes, digital forensics and incident response</span><span class="es">Notas de laboratorio, forense digital y respuesta a incidentes</span></p>
+  <h2 class="lt"><span class="en">Tracing an intrusion from a macro document to cloud exfiltration</span><span class="es">De un documento con macros a la exfiltración en la nube</span></h2>
+  <p class="lead en">One compromised workstation, six kinds of evidence. I followed the attacker from a spreadsheet macro to a beacon hiding in a system process, a scheduled task, credential access, a pivot, and files pulled out of cloud storage.</p>
+  <p class="lead es">Un equipo comprometido y seis tipos de evidencia. Seguí al atacante desde la macro de una hoja de cálculo hasta un beacon escondido en un proceso del sistema, una tarea programada, acceso a credenciales, un pivote y archivos sacados de un almacenamiento en la nube.</p>
+  <dl class="meta">
+   <div><dt><span class="en">When</span><span class="es">Cuándo</span></dt><dd><span class="en">August 2026</span><span class="es">Agosto de 2026</span></dd></div>
+   <div><dt><span class="en">Setting</span><span class="es">Contexto</span></dt><dd><span class="en">Training lab, CCDL1 prep</span><span class="es">Laboratorio de práctica, preparación CCDL1</span></dd></div>
+   <div><dt><span class="en">Evidence</span><span class="es">Evidencia</span></dt><dd><span class="en">Triage collection, memory dump, PCAPs, SIEM</span><span class="es">Colección de triage, volcado de memoria, PCAPs, SIEM</span></dd></div>
+   <div><dt><span class="en">ATT&amp;CK</span><span class="es">ATT&amp;CK</span></dt><dd>T1204.002, T1059.001, T1053.005, T1055, T1003.001, T1041, T1530</dd></div>
+  </dl>
+  <ol class="route" style="--n:6">
+   <li><span class="en">Document</span><span class="es">Documento</span><small>olevba, oledump</small></li>
+   <li><span class="en">Execution</span><span class="es">Ejecución</span><small>Sysmon, PECmd</small></li>
+   <li><span class="en">Persistence</span><span class="es">Persistencia</span><small><span class="en">Registry, task XML</span><span class="es">Registro, XML de tareas</span></small></li>
+   <li><span class="en">Memory</span><span class="es">Memoria</span><small>Volatility 3</small></li>
+   <li><span class="en">Network</span><span class="es">Red</span><small>Wireshark, tshark</small></li>
+   <li><span class="en">SIEM and cloud</span><span class="es">SIEM y nube</span><small>Splunk, CloudTrail</small></li>
+  </ol>
+ </div>
+</header>
+<main class="band">
+ <div class="wrap body">
+  <section>
+   <h2><span class="en">How I worked through it</span><span class="es">Cómo lo trabajé</span></h2>
+   <div class="stages">
+    <div class="st">
+     <h3><span class="en">The document</span><span class="es">El documento</span></h3>
+     <p class="en">I pulled the VBA out with <code>olevba</code> and <code>oledump</code>. The download address never appeared in one piece: it was split across variables, and the macro handed PowerShell a Base64 <code>-EncodedCommand</code>. That encoding is UTF-16LE, which is why decoding it as UTF-8 prints letters separated by null bytes.</p>
+     <p class="es">Saqué el VBA con <code>olevba</code> y <code>oledump</code>. La dirección de descarga nunca aparecía completa: estaba partida en variables, y la macro le pasaba a PowerShell un <code>-EncodedCommand</code> en Base64. Esa codificación es UTF-16LE, por eso al decodificarla como UTF-8 salen letras separadas por bytes nulos.</p>
+     <div class="code"><button type="button"><span class="en">Copy</span><span class="es">Copiar</span></button><pre>olevba -a sample.xls
+olevba --deobf --reveal sample.xls
+# PowerShell -EncodedCommand is UTF-16LE
+echo -n "$B64" | base64 -d | iconv -f UTF-16LE -t UTF-8</pre></div>
+    </div>
+    <div class="st">
+     <h3><span class="en">Execution</span><span class="es">Ejecución</span></h3>
+     <p class="en">Sysmon Event ID 1 gave the parent-child chain: the Office process started <code>cmd</code>, which started PowerShell, which wrote a payload to <code>ProgramData</code> and ran it; the payload then started a signed Windows binary to hide in. Prefetch, parsed with PECmd and sorted in Timeline Explorer, gave the first run time.</p>
+     <p class="es">El Event ID 1 de Sysmon dio la cadena padre-hijo: el proceso de Office abrió <code>cmd</code>, que abrió PowerShell, que escribió un payload en <code>ProgramData</code> y lo ejecutó; después el payload lanzó un binario firmado de Windows para esconderse. El Prefetch, procesado con PECmd y ordenado en Timeline Explorer, dio la hora de la primera ejecución.</p>
+     <div class="code"><button type="button"><span class="en">Copy</span><span class="es">Copiar</span></button><pre>$evtx = ".\Microsoft-Windows-Sysmon%4Operational.evtx"
+Get-WinEvent -Path $evtx -FilterXPath "*[System[EventID=1]]" |
+  Format-List TimeCreated, Message
+PECmd.exe -d ".\Prefetch" --csv C:\out</pre></div>
+    </div>
+    <div class="st">
+     <h3><span class="en">Persistence</span><span class="es">Persistencia</span></h3>
+     <p class="en">The payload registered a scheduled task. Registry Explorer and RECmd found it under <code>TaskCache\Tree</code> in the SOFTWARE hive, but the trigger is stored there as a binary blob. The XML copy under <code>System32\Tasks</code> shows the same trigger in plain text.</p>
+     <p class="es">El payload registró una tarea programada. Registry Explorer y RECmd la encontraron bajo <code>TaskCache\Tree</code> en el hive SOFTWARE, pero ahí el disparador se guarda como un blob binario. La copia en XML de <code>System32\Tasks</code> muestra el mismo disparador en texto claro.</p>
+    </div>
+    <div class="st">
+     <h3><span class="en">Memory</span><span class="es">Memoria</span></h3>
+     <p class="en">The dump was taken hours after infection, so the processes that started the attack had already exited. <code>psscan</code> still finds them because it carves process structures out of memory instead of walking the live list. The beacon was the long-running system binary with no arguments, an outbound connection in <code>netscan</code> and an executable private region in <code>malfind</code>. A handle from it to <code>lsass.exe</code> with memory-read rights, also visible as Sysmon Event ID 10, pointed to credential dumping.</p>
+     <p class="es">El volcado se tomó horas después de la infección, así que los procesos que iniciaron el ataque ya habían terminado. <code>psscan</code> igual los encuentra porque busca las estructuras de proceso en la memoria en vez de recorrer la lista viva. El beacon era el binario del sistema que seguía corriendo sin argumentos, con una conexión saliente en <code>netscan</code> y una región privada ejecutable en <code>malfind</code>. Un handle suyo hacia <code>lsass.exe</code> con permisos de lectura de memoria, visible también como Event ID 10 de Sysmon, apuntaba a robo de credenciales.</p>
+     <div class="code"><button type="button"><span class="en">Copy</span><span class="es">Copiar</span></button><pre>python vol.py -f mem.raw windows.info
+python vol.py -f mem.raw windows.pstree
+python vol.py -f mem.raw windows.psscan
+python vol.py -f mem.raw windows.cmdline
+python vol.py -f mem.raw windows.netscan > netscan.txt
+python vol.py -f mem.raw windows.malfind
+python vol.py -f mem.raw windows.handles --pid &lt;PID&gt;</pre></div>
+    </div>
+    <div class="st">
+     <h3><span class="en">Network</span><span class="es">Red</span></h3>
+     <p class="en">Two outside hosts looked alike. The one that served the payload appeared once; the C2 came back at fixed intervals. Among the HTTP callbacks, small regular POSTs were check-ins and a few large irregular ones were exfiltration. Sorting POSTs by <code>Content-Length</code> separated them in seconds.</p>
+     <p class="es">Dos hosts externos se parecían. El que sirvió el payload aparecía una sola vez; el C2 volvía a intervalos fijos. Entre los callbacks HTTP, los POST pequeños y regulares eran check-ins, y unos pocos grandes e irregulares eran exfiltración. Ordenar los POST por <code>Content-Length</code> los separó en segundos.</p>
+     <div class="code"><button type="button"><span class="en">Copy</span><span class="es">Copiar</span></button><pre>tshark -r capture.pcapng -Y "tls.handshake.type==1" \
+  -T fields -e frame.time -e tls.handshake.extensions_server_name
+tshark -r capture.pcapng -Y 'http.request.method == "POST"' \
+  -T fields -e frame.time -e http.request.uri -e http.content_length</pre></div>
+    </div>
+    <div class="st">
+     <h3><span class="en">SIEM and cloud</span><span class="es">SIEM y nube</span></h3>
+     <p class="en">The last part of the timeline lived in Splunk. I mapped what was indexed first, then searched Sysmon for staging, compression and clean-up commands across hosts, and CloudTrail for the S3 calls that pulled the files out.</p>
+     <p class="es">La última parte de la línea de tiempo estaba en Splunk. Primero vi qué estaba indexado, después busqué en Sysmon los comandos de preparación, compresión y limpieza en todos los equipos, y en CloudTrail las llamadas a S3 que sacaron los archivos.</p>
+     <div class="code"><button type="button"><span class="en">Copy</span><span class="es">Copiar</span></button><pre>index=* | stats count by index, sourcetype
+index=* EventCode=1 (CommandLine="*Compress-Archive*" OR CommandLine="*Remove-Item*")
+| table _time, Computer, User, CommandLine
+index=* sourcetype=aws:cloudtrail eventSource="s3.amazonaws.com"
+| stats count by eventName, sourceIPAddress, userAgent</pre></div>
+    </div>
+   </div>
+  </section>
+
+  <section>
+   <h2><span class="en">What tripped me up</span><span class="es">Dónde me trabé</span></h2>
+   <div class="trip">
+    <div><b><span class="en">Encoded paths broke my tools in CMD</span><span class="es">Las rutas codificadas rompían las herramientas en CMD</span></b><p class="en">The triage collection saved paths URL-encoded, as <code>C%3A</code>. CMD expands the <code>%</code>, so every tool got a wrong path. Running the same commands from PowerShell fixed it.</p><p class="es">La colección de triage guardó las rutas codificadas como URL, con <code>C%3A</code>. CMD expande el <code>%</code>, así que todas las herramientas recibían una ruta equivocada. Correr los mismos comandos desde PowerShell lo resolvió.</p></div>
+    <div><b><span class="en">Two clocks</span><span class="es">Dos relojes</span></b><p class="en">The memory capture time was in UTC and the execution artifacts were in local time. Nothing lined up until I put every timestamp in one zone.</p><p class="es">La hora del volcado estaba en UTC y los artefactos de ejecución en hora local. Nada cuadraba hasta que puse todas las marcas de tiempo en la misma zona.</p></div>
+    <div><b><span class="en">Small syntax mistakes cost time</span><span class="es">Errores pequeños de sintaxis costaron tiempo</span></b><p class="en">I ran <code>vol.py</code> without <code>-f</code>, so Volatility read the dump path as a plugin name. In Splunk I put a field filter after a pipe, wrote <code>dc (field)</code> with a space, and forgot that the time picker starts at the last 24 hours.</p><p class="es">Corrí <code>vol.py</code> sin <code>-f</code>, y Volatility tomó la ruta del volcado como nombre de plugin. En Splunk puse un filtro de campo después de un pipe, escribí <code>dc (campo)</code> con espacio y olvidé que el selector de tiempo arranca en las últimas 24 horas.</p></div>
+    <div><b><span class="en">Not solved: decrypting the C2 traffic</span><span class="es">Sin resolver: descifrar el tráfico del C2</span></b><p class="en">The decryption script that came with the lab returned 0 bytes. I think it expected the extracted POST body rather than the whole capture, but I didn't get it working, so the questions that depended on decrypted traffic stayed open.</p><p class="es">El script de descifrado que venía con el lab devolvió 0 bytes. Creo que esperaba el cuerpo del POST ya extraído y no la captura completa, pero no lo hice funcionar, así que las preguntas que dependían del tráfico descifrado quedaron abiertas.</p></div>
+   </div>
+  </section>
+
+  <section>
+   <h2><span class="en">What I would alert on</span><span class="es">Qué alertaría</span></h2>
+   <div class="det">
+    <div><b><span class="en">Office starting a shell</span><span class="es">Office abriendo una consola</span></b><p class="en">Excel or Word as the parent of <code>cmd.exe</code> or <code>powershell.exe</code> is rare enough to alert on alone.</p><p class="es">Excel o Word como padre de <code>cmd.exe</code> o <code>powershell.exe</code> es tan raro que merece alerta por sí solo.</p></div>
+    <div><b><span class="en">Encoded PowerShell writing an executable</span><span class="es">PowerShell codificado escribiendo un ejecutable</span></b><p class="en"><code>-EncodedCommand</code> in a command line, followed by an <code>.exe</code> created under <code>ProgramData</code>.</p><p class="es"><code>-EncodedCommand</code> en una línea de comandos, seguido de un <code>.exe</code> creado en <code>ProgramData</code>.</p></div>
+    <div><b><span class="en">Something reading lsass</span><span class="es">Algo leyendo lsass</span></b><p class="en">Sysmon Event ID 10 to <code>lsass.exe</code> with access such as <code>0x1010</code> or <code>0x1410</code> from a process that isn't a security tool.</p><p class="es">Event ID 10 de Sysmon hacia <code>lsass.exe</code> con accesos como <code>0x1010</code> o <code>0x1410</code> desde un proceso que no es de seguridad.</p></div>
+    <div><b><span class="en">Beacon rhythm, then a burst</span><span class="es">Ritmo de beacon y luego una ráfaga</span></b><p class="en">The same destination at fixed intervals, then large irregular POSTs to it.</p><p class="es">El mismo destino a intervalos fijos y después POST grandes e irregulares hacia él.</p></div>
+   </div>
+  </section>
+
+  <p class="note en">The lab's name, its questions, answers and indicators are left out on purpose: platforms such as CyberDefenders only allow walkthroughs of retired labs, and these notes are about method.</p>
+  <p class="note es">El nombre del lab, sus preguntas, respuestas e indicadores quedan fuera a propósito: plataformas como CyberDefenders solo permiten walkthroughs de labs retirados, y estas notas son sobre el método.</p>
+  <nav class="next" aria-label="More lab notes"><a href="#labs"><span class="en">All lab notes</span><span class="es">Todas las notas</span></a><a href="#lab-beacon-cookies"><span class="en">Next: decoding beacon cookies</span><span class="es">Siguiente: cookies de un beacon</span></a></nav>
+ </div>
+</main>
+</article>
+<article class="labview" id="lab-beacon-cookies" data-title="Decoding beacon cookies" style="--c:var(--amber);--t:#0e1116" hidden>
+<header class="band head">
+ <div class="wrap">
+  <a class="back" href="#labs">← <span class="en">All lab notes</span><span class="es">Todos los laboratorios</span></a>
+  <p class="kind"><span class="bd">C2</span><span class="en">Lab notes, malware traffic</span><span class="es">Notas de laboratorio, tráfico de malware</span></p>
+  <h2 class="lt"><span class="en">Reading what a C2 beacon hides in its cookies</span><span class="es">Lo que un beacon de C2 esconde en sus cookies</span></h2>
+  <p class="lead en">Beacon traffic dressed up as ordinary web cookies. The names told me nothing; the encoding and the byte count told me which cookie was an ID and which one was encrypted metadata.</p>
+  <p class="lead es">Tráfico de un beacon disfrazado de cookies web normales. Los nombres no decían nada; la codificación y la cantidad de bytes me dijeron cuál cookie era un ID y cuál era metadata cifrada.</p>
+  <dl class="meta">
+   <div><dt><span class="en">When</span><span class="es">Cuándo</span></dt><dd><span class="en">October 2026</span><span class="es">Octubre de 2026</span></dd></div>
+   <div><dt><span class="en">Setting</span><span class="es">Contexto</span></dt><dd><span class="en">Training lab</span><span class="es">Laboratorio de práctica</span></dd></div>
+   <div><dt><span class="en">Tools</span><span class="es">Herramientas</span></dt><dd>CyberChef, Python, md5sum</dd></div>
+   <div><dt>ATT&amp;CK</dt><dd>T1071.001, T1573.002, T1001</dd></div>
+  </dl>
+  <ol class="route" style="--n:5">
+   <li><span class="en">The model</span><span class="es">El modelo</span><small><span class="en">key exchange</span><span class="es">intercambio de llaves</span></small></li>
+   <li><span class="en">Decode</span><span class="es">Decodificar</span><small><span class="en">URL-safe Base64</span><span class="es">Base64 URL-safe</span></small></li>
+   <li><span class="en">Measure</span><span class="es">Medir</span><small><span class="en">byte count</span><span class="es">cantidad de bytes</span></small></li>
+   <li><span class="en">Classify</span><span class="es">Clasificar</span><small><span class="en">ID or metadata</span><span class="es">ID o metadata</span></small></li>
+   <li><span class="en">Hash</span><span class="es">Hash</span><small>MD5</small></li>
+  </ol>
+ </div>
+</header>
+<main class="band">
+ <div class="wrap body">
+  <section>
+   <h2><span class="en">How I worked through it</span><span class="es">Cómo lo trabajé</span></h2>
+   <div class="stages">
+    <div class="st">
+     <h3><span class="en">Get the model right first</span><span class="es">Primero, entender bien el modelo</span></h3>
+     <p class="en">The reading that came with the lab said the session keys were built from the hostname, user name and process ID. They aren't. At start-up the beacon makes 16 random bytes, packs them with the victim details into a metadata block, encrypts that block with the team server's RSA public key and sends it. Both sides then take a SHA-256 of the 16 bytes: one half becomes the AES-128 key, the other the HMAC key. The hostname, user and PID only tell the operator which machine checked in.</p>
+     <p class="es">La lectura del lab decía que las llaves de sesión salían del nombre del equipo, el usuario y el ID del proceso. No es así. Al arrancar, el beacon genera 16 bytes aleatorios, los mete con los datos de la víctima en un bloque de metadata, cifra ese bloque con la llave pública RSA del servidor y lo envía. Después ambos lados sacan un SHA-256 de esos 16 bytes: una mitad es la llave AES-128 y la otra la llave HMAC. El equipo, el usuario y el PID solo le dicen al operador qué máquina se reportó.</p>
+    </div>
+    <div class="st">
+     <h3><span class="en">Decode with the right alphabet</span><span class="es">Decodificar con el alfabeto correcto</span></h3>
+     <p class="en">The values used the URL-safe Base64 alphabet, with <code>-</code> and <code>_</code> in place of <code>+</code> and <code>/</code>. In CyberChef that is From Base64 with the URL safe alphabet. The short cookie decoded to a plain decimal number: the beacon's ID, which it sends back with its callbacks. The long one decoded to binary.</p>
+     <p class="es">Los valores usaban el alfabeto Base64 URL-safe, con <code>-</code> y <code>_</code> en lugar de <code>+</code> y <code>/</code>. En CyberChef es From Base64 con el alfabeto URL safe. La cookie corta se decodificó como un número decimal: el ID del beacon, que este devuelve en sus callbacks. La larga se decodificó como binario.</p>
+     <div class="code"><button type="button"><span class="en">Copy</span><span class="es">Copiar</span></button><pre>[{"op":"From Base64","args":["A-Za-z0-9-_",true,false]},
+ {"op":"To Hex","args":["None",0]}]</pre></div>
+    </div>
+    <div class="st">
+     <h3><span class="en">Measure it</span><span class="es">Medirla</span></h3>
+     <p class="en">The binary cookie was exactly 128 bytes. That is one RSA-1024 block, and 256 bytes would be RSA-2048. A value that decodes to exactly a block size is encrypted metadata: without the server's private key it stays opaque. With the key, the plaintext starts with the magic value <code>0x0000BEEF</code>, a quick check that the decryption worked.</p>
+     <p class="es">La cookie binaria medía exactamente 128 bytes. Eso es un bloque de RSA-1024, y 256 bytes sería RSA-2048. Un valor que decodifica justo al tamaño de un bloque es metadata cifrada: sin la llave privada del servidor sigue opaca. Con la llave, el texto descifrado empieza con el valor mágico <code>0x0000BEEF</code>, una forma rápida de confirmar que el descifrado funcionó.</p>
+     <div class="code"><button type="button"><span class="en">Copy</span><span class="es">Copiar</span></button><pre>python3 -c "import base64,sys; v=sys.argv[1]; print(len(base64.urlsafe_b64decode(v + '=' * (-len(v) % 4))))" "$COOKIE"</pre></div>
+    </div>
+    <div class="st">
+     <h3><span class="en">Hash exactly what is asked</span><span class="es">Sacar el hash de lo que se pide</span></h3>
+     <p class="en">The question asked for an MD5 without saying of what, so I worked out three candidates: the raw value, the value with the cookie name, and the decoded bytes. On the command line, <code>echo</code> adds a newline that changes the hash; <code>printf '%s'</code> or <code>echo -n</code> doesn't.</p>
+     <p class="es">La pregunta pedía un MD5 sin decir de qué, así que calculé tres candidatos: el valor tal cual, el valor con el nombre de la cookie y los bytes decodificados. En la terminal, <code>echo</code> agrega un salto de línea que cambia el hash; <code>printf '%s'</code> o <code>echo -n</code> no.</p>
+     <div class="code"><button type="button"><span class="en">Copy</span><span class="es">Copiar</span></button><pre>printf '%s' "$COOKIE" | md5sum
+echo "$COOKIE" | md5sum      # different: includes the newline</pre></div>
+    </div>
+   </div>
+  </section>
+
+  <section>
+   <h2><span class="en">What to watch for</span><span class="es">Qué tener en cuenta</span></h2>
+   <div class="trip">
+    <div><b><span class="en">Names are camouflage</span><span class="es">Los nombres son camuflaje</span></b><p class="en">Malleable C2 profiles let the operator call these cookies anything, including names that look like a normal web session. Judge them by encoding, size and repetition.</p><p class="es">Los perfiles Malleable C2 permiten llamar a estas cookies como sea, incluso con nombres de una sesión web normal. Hay que juzgarlas por codificación, tamaño y repetición.</p></div>
+    <div><b><span class="en">Wrong alphabet, wrong answer</span><span class="es">Alfabeto equivocado, respuesta equivocada</span></b><p class="en">Standard Base64 chokes on <code>-</code> and <code>_</code> or silently returns different bytes. If a value has either character, switch to the URL-safe alphabet before trusting the output.</p><p class="es">El Base64 estándar falla con <code>-</code> y <code>_</code> o devuelve otros bytes sin avisar. Si el valor tiene alguno de esos caracteres, cambia al alfabeto URL-safe antes de confiar en el resultado.</p></div>
+    <div><b><span class="en">Check the source material too</span><span class="es">Revisar también el material de estudio</span></b><p class="en">The lab's own explanation of the key exchange was wrong. Checking it against a second source before answering kept me from building on it.</p><p class="es">La explicación del intercambio de llaves del propio lab estaba mal. Contrastar el protocolo con una segunda fuente antes de responder evitó que construyera sobre ese error.</p></div>
+   </div>
+  </section>
+
+  <section>
+   <h2><span class="en">What I would alert on</span><span class="es">Qué alertaría</span></h2>
+   <div class="det">
+    <div><b><span class="en">Same opaque cookie size on every request</span><span class="es">La misma cookie opaca en cada petición</span></b><p class="en">One host sending a cookie that always decodes to 128 or 256 bytes.</p><p class="es">Un equipo que envía una cookie que siempre decodifica a 128 o 256 bytes.</p></div>
+    <div><b><span class="en">Steady polling with tiny replies</span><span class="es">Consultas constantes con respuestas mínimas</span></b><p class="en">GETs to one URI at near-fixed intervals, with almost empty responses until a task arrives.</p><p class="es">GETs a un mismo URI a intervalos casi fijos, con respuestas casi vacías hasta que llega una tarea.</p></div>
+   </div>
+  </section>
+
+  <p class="note en">The lab's name, its questions, answers and the cookie values are left out on purpose: platforms such as CyberDefenders only allow walkthroughs of retired labs, and these notes are about method.</p>
+  <p class="note es">El nombre del lab, sus preguntas, respuestas y los valores de las cookies quedan fuera a propósito: plataformas como CyberDefenders solo permiten walkthroughs de labs retirados, y estas notas son sobre el método.</p>
+  <nav class="next" aria-label="More lab notes"><a href="#lab-macro-to-cloud-intrusion"><span class="en">Previous: macro to cloud intrusion</span><span class="es">Anterior: de la macro a la nube</span></a><a href="#lab-linux-ssh-authlog"><span class="en">Next: SSH intrusion in auth.log</span><span class="es">Siguiente: intrusión por SSH en auth.log</span></a></nav>
+ </div>
+</main>
+</article>
+<article class="labview" id="lab-linux-ssh-authlog" data-title="SSH intrusion in auth.log" style="--c:var(--blue)" hidden>
+<header class="band head">
+ <div class="wrap">
+  <a class="back" href="#labs">← <span class="en">All lab notes</span><span class="es">Todos los laboratorios</span></a>
+  <p class="kind"><span class="bd">LX</span><span class="en">Lab notes, Linux log analysis</span><span class="es">Notas de laboratorio, análisis de logs en Linux</span></p>
+  <h2 class="lt"><span class="en">Following an SSH intrusion through auth.log</span><span class="es">Una intrusión por SSH, leída en auth.log</span></h2>
+  <p class="lead en">A Linux server, one authentication log and a handful of grep commands. Each line led to the next: the login, the sshd process that handled it, the session it opened and the root-level account the attacker left behind.</p>
+  <p class="lead es">Un servidor Linux, un log de autenticación y unos cuantos comandos de grep. Cada línea llevaba a la siguiente: el inicio de sesión, el proceso sshd que lo atendió, la sesión que abrió y la cuenta con privilegios de root que dejó el atacante.</p>
+  <dl class="meta">
+   <div><dt><span class="en">When</span><span class="es">Cuándo</span></dt><dd><span class="en">October 2026</span><span class="es">Octubre de 2026</span></dd></div>
+   <div><dt><span class="en">Setting</span><span class="es">Contexto</span></dt><dd><span class="en">CTF-style challenge</span><span class="es">Reto tipo CTF</span></dd></div>
+   <div><dt><span class="en">Tools</span><span class="es">Herramientas</span></dt><dd>grep, zgrep, journalctl</dd></div>
+   <div><dt>ATT&amp;CK</dt><dd>T1021.004, T1078, T1136.001</dd></div>
+  </dl>
+  <ol class="route" style="--n:5">
+   <li><span class="en">Login</span><span class="es">Inicio de sesión</span><small>Accepted</small></li>
+   <li><span class="en">Process</span><span class="es">Proceso</span><small>sshd[PID]</small></li>
+   <li><span class="en">Session</span><span class="es">Sesión</span><small>systemd-logind</small></li>
+   <li><span class="en">Backdoor</span><span class="es">Puerta trasera</span><small>useradd</small></li>
+   <li><span class="en">Timeline</span><span class="es">Línea de tiempo</span><small>ISO 8601</small></li>
+  </ol>
+ </div>
+</header>
+<main class="band">
+ <div class="wrap body">
+  <section>
+   <h2><span class="en">How I worked through it</span><span class="es">Cómo lo trabajé</span></h2>
+   <div class="stages">
+    <div class="st">
+     <h3><span class="en">Find the successful login</span><span class="es">Encontrar el inicio de sesión exitoso</span></h3>
+     <p class="en"><code>Accepted</code> lines are the logins that worked. Each one carries the source address and, in brackets, the PID of the sshd process that handled it. That PID is the thread to pull.</p>
+     <p class="es">Las líneas con <code>Accepted</code> son los inicios de sesión que funcionaron. Cada una trae la dirección de origen y, entre corchetes, el PID del proceso sshd que lo atendió. Ese PID es el hilo del que hay que tirar.</p>
+     <div class="code"><button type="button"><span class="en">Copy</span><span class="es">Copiar</span></button><pre>grep "Accepted" /var/log/auth.log</pre></div>
+    </div>
+    <div class="st">
+     <h3><span class="en">Tie the login to a session</span><span class="es">Unir el inicio de sesión con una sesión</span></h3>
+     <p class="en">Grepping for that PID shows <code>pam_unix(sshd:session): session opened</code>, and right after it systemd-logind writes <code>New session N of user ...</code>. That number is the session ID. Following the PID instead of the time avoids mixing up logins that happened in the same second.</p>
+     <p class="es">Al buscar ese PID aparece <code>pam_unix(sshd:session): session opened</code>, y justo después systemd-logind escribe <code>New session N of user ...</code>. Ese número es el ID de sesión. Seguir el PID en vez de la hora evita confundir inicios de sesión que ocurrieron en el mismo segundo.</p>
+     <div class="code"><button type="button"><span class="en">Copy</span><span class="es">Copiar</span></button><pre>grep -E "sshd\[&lt;PID&gt;\]|New session" /var/log/auth.log</pre></div>
+    </div>
+    <div class="st">
+     <h3><span class="en">Find what the attacker left</span><span class="es">Encontrar lo que dejó el atacante</span></h3>
+     <p class="en"><code>useradd</code> logs every account it creates as <code>new user: name=..., UID=..., GID=...</code>. An account created with UID 0 is root under another name, which makes it a backdoor even if nobody ever uses <code>sudo</code>.</p>
+     <p class="es"><code>useradd</code> registra cada cuenta que crea como <code>new user: name=..., UID=..., GID=...</code>. Una cuenta creada con UID 0 es root con otro nombre, así que es una puerta trasera aunque nadie use <code>sudo</code>.</p>
+     <div class="code"><button type="button"><span class="en">Copy</span><span class="es">Copiar</span></button><pre>grep -i "new user" /var/log/auth.log
+grep -i "useradd" /var/log/auth.log</pre></div>
+    </div>
+    <div class="st">
+     <h3><span class="en">Read the timestamp properly</span><span class="es">Leer bien la marca de tiempo</span></h3>
+     <p class="en">This log used ISO 8601 timestamps, journald style, with microseconds and a UTC offset. The answer wanted minutes only, so I cut it with a regular expression instead of by eye.</p>
+     <p class="es">Este log usaba marcas de tiempo ISO 8601, al estilo de journald, con microsegundos y desfase de UTC. La respuesta pedía solo hasta los minutos, así que la recorté con una expresión regular en vez de a ojo.</p>
+     <div class="code"><button type="button"><span class="en">Copy</span><span class="es">Copiar</span></button><pre>grep -i "new user" /var/log/auth.log | grep -oE "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}"</pre></div>
+    </div>
+   </div>
+  </section>
+
+  <section>
+   <h2><span class="en">What tripped me up</span><span class="es">Dónde me trabé</span></h2>
+   <div class="trip">
+    <div><b><span class="en">My first grep came back empty</span><span class="es">Mi primer grep no devolvió nada</span></b><p class="en">Now I check three things before anything else: case (<code>-i</code>), where the file really is (a challenge copy may sit in the working folder, and RHEL-family systems use <code>/var/log/secure</code>), and whether the exact string exists (fall back to the binary name, <code>useradd</code>).</p><p class="es">Ahora reviso tres cosas antes que nada: mayúsculas (<code>-i</code>), dónde está el archivo de verdad (en un reto puede estar en la carpeta actual, y la familia RHEL usa <code>/var/log/secure</code>) y si el texto exacto existe (si no, busco por el nombre del binario, <code>useradd</code>).</p></div>
+    <div><b><span class="en">Reading the offset</span><span class="es">Leer el desfase</span></b><p class="en"><code>+00:00</code> means the time is UTC. In my own time zone (UTC−4) the same event happened four hours earlier, which matters as soon as logs from different machines meet in one timeline.</p><p class="es"><code>+00:00</code> significa que la hora está en UTC. En mi zona horaria (UTC−4) el mismo evento ocurrió cuatro horas antes, y eso importa en cuanto se juntan logs de varias máquinas en una misma línea de tiempo.</p></div>
+    <div><b><span class="en">Logs rotate</span><span class="es">Los logs rotan</span></b><p class="en">On a real server the interesting lines may already be in a compressed file, or only in the journal.</p><p class="es">En un servidor real las líneas que importan pueden estar ya en un archivo comprimido, o solo en el journal.</p></div>
+   </div>
+   <div class="code"><button type="button"><span class="en">Copy</span><span class="es">Copiar</span></button><pre>zgrep "New session" /var/log/auth.log.*.gz
+journalctl -u ssh --grep "Accepted|New session"</pre></div>
+  </section>
+
+  <section>
+   <h2><span class="en">What I would alert on</span><span class="es">Qué alertaría</span></h2>
+   <div class="det">
+    <div><b><span class="en">A new account with UID 0</span><span class="es">Una cuenta nueva con UID 0</span></b><p class="en">Any <code>useradd</code> or <code>usermod</code> that results in UID 0 other than root itself.</p><p class="es">Cualquier <code>useradd</code> o <code>usermod</code> que deje un UID 0 distinto de root.</p></div>
+    <div><b><span class="en">Root logging in over SSH</span><span class="es">Root entrando por SSH</span></b><p class="en">An <code>Accepted</code> line for root from outside the admin network; <code>PermitRootLogin no</code> should make this impossible.</p><p class="es">Una línea <code>Accepted</code> para root desde fuera de la red de administración; con <code>PermitRootLogin no</code> no debería pasar nunca.</p></div>
+   </div>
+  </section>
+
+  <p class="note en">The challenge's name, its questions, answers, addresses and account names are left out on purpose; these notes are about method.</p>
+  <p class="note es">El nombre del reto, sus preguntas, respuestas, direcciones y nombres de cuentas quedan fuera a propósito; estas notas son sobre el método.</p>
+  <nav class="next" aria-label="More lab notes"><a href="#lab-beacon-cookies"><span class="en">Previous: decoding beacon cookies</span><span class="es">Anterior: cookies de un beacon</span></a><a href="#lab-malware-lab-remnux"><span class="en">Next: an isolated malware lab</span><span class="es">Siguiente: un laboratorio aislado</span></a></nav>
+ </div>
+</main>
+</article>
+<article class="labview" id="lab-malware-lab-remnux" data-title="Isolated malware lab" style="--c:var(--green)" hidden>
+<header class="band head">
+ <div class="wrap">
+  <a class="back" href="#labs">← <span class="en">All lab notes</span><span class="es">Todos los laboratorios</span></a>
+  <p class="kind"><span class="bd">RE</span><span class="en">Lab notes, home lab build</span><span class="es">Notas de laboratorio, montaje de laboratorio en casa</span></p>
+  <h2 class="lt"><span class="en">An isolated lab for malware analysis and reversing</span><span class="es">Un laboratorio aislado para análisis de malware y reversing</span></h2>
+  <p class="lead en">Before touching files I don't trust, I needed a machine that can reach the internet for updates but can't reach anything on my home network. This is how I built it, and how I test that the isolation actually holds.</p>
+  <p class="lead es">Antes de tocar archivos en los que no confío, necesitaba una máquina que pudiera salir a internet para actualizarse pero no llegar a nada de mi red de casa. Así la monté, y así compruebo que el aislamiento de verdad funciona.</p>
+  <dl class="meta">
+   <div><dt><span class="en">When</span><span class="es">Cuándo</span></dt><dd><span class="en">November 2026</span><span class="es">Noviembre de 2026</span></dd></div>
+   <div><dt><span class="en">Setting</span><span class="es">Contexto</span></dt><dd><span class="en">Home lab, my own hardware</span><span class="es">Laboratorio en casa, en mi propio equipo</span></dd></div>
+   <div><dt><span class="en">Stack</span><span class="es">Stack</span></dt><dd>VMware Workstation, REMnux, ufw</dd></div>
+   <div><dt><span class="en">Analysis tools</span><span class="es">Herramientas de análisis</span></dt><dd>Ghidra, REA, INetSim</dd></div>
+  </dl>
+  <ol class="route" style="--n:6">
+   <li><span class="en">Import</span><span class="es">Importar</span><small><span class="en">hash check</span><span class="es">verificar hash</span></small></li>
+   <li><span class="en">Lock down</span><span class="es">Endurecer</span><small><span class="en">VM settings</span><span class="es">ajustes de la VM</span></small></li>
+   <li><span class="en">Filter egress</span><span class="es">Filtrar salida</span><small>ufw</small></li>
+   <li><span class="en">Test</span><span class="es">Probar</span><small><span class="en">four checks</span><span class="es">cuatro pruebas</span></small></li>
+   <li><span class="en">Tools</span><span class="es">Herramientas</span><small>Ghidra, REA</small></li>
+   <li><span class="en">Snapshot</span><span class="es">Snapshot</span><small><span class="en">clean state</span><span class="es">estado limpio</span></small></li>
+  </ol>
+ </div>
+</header>
+<main class="band">
+ <div class="wrap body">
+  <section>
+   <h2><span class="en">Two machines, one job each</span><span class="es">Dos máquinas, una tarea cada una</span></h2>
+   <div class="scroll"><table>
+    <thead><tr><th><span class="en">Machine</span><span class="es">Máquina</span></th><th><span class="en">What runs there</span><span class="es">Qué corre ahí</span></th><th><span class="en">Network</span><span class="es">Red</span></th></tr></thead>
+    <tbody>
+     <tr><td>REMnux (VMware)</td><td><span class="en">Malware and anything suspicious; Ghidra and REA for reversing</span><span class="es">Malware y cualquier cosa sospechosa; Ghidra y REA para reversing</span></td><td><span class="en">NAT with egress filtering, disconnected during analysis</span><span class="es">NAT con filtrado de salida, desconectada durante el análisis</span></td></tr>
+     <tr><td>Ubuntu</td><td><span class="en">Linux practice, programming and crackmes</span><span class="es">Práctica de Linux, programación y crackmes</span></td><td><span class="en">Normal</span><span class="es">Normal</span></td></tr>
+    </tbody>
+   </table></div>
+  </section>
+
+  <section>
+   <h2><span class="en">How I built it</span><span class="es">Cómo lo monté</span></h2>
+   <div class="stages">
+    <div class="st">
+     <h3><span class="en">Import and verify</span><span class="es">Importar y verificar</span></h3>
+     <p class="en">I used the general REMnux OVA, which runs on Ubuntu 24.04 and already ships Ghidra. I compared its SHA-256 with the one on the download page before importing it, and changed the default password on first login.</p>
+     <p class="es">Usé el OVA general de REMnux, que corre sobre Ubuntu 24.04 y ya trae Ghidra. Comparé su SHA-256 con el de la página de descarga antes de importarlo y cambié la contraseña por defecto al primer inicio de sesión.</p>
+     <div class="code"><button type="button"><span class="en">Copy</span><span class="es">Copiar</span></button><pre>Get-FileHash .\remnux-noble-amd64.ova -Algorithm SHA256
+passwd</pre></div>
+    </div>
+    <div class="st">
+     <h3><span class="en">Lock down the VM</span><span class="es">Endurecer la VM</span></h3>
+     <p class="en">8 GB of memory and 4 cores for Ghidra, a NAT adapter, no USB controller or sound card, shared folders off, and drag and drop and copy/paste off under Guest Isolation. Shared folders and the clipboard are the easiest ways for something to cross from guest to host.</p>
+     <p class="es">8 GB de memoria y 4 núcleos para Ghidra, adaptador NAT, sin controlador USB ni tarjeta de sonido, carpetas compartidas apagadas, y arrastrar y soltar y copiar/pegar desactivados en Guest Isolation. Las carpetas compartidas y el portapapeles son la forma más fácil de que algo pase de la VM al host.</p>
+    </div>
+    <div class="st">
+     <h3><span class="en">Block private ranges on the way out</span><span class="es">Bloquear los rangos privados a la salida</span></h3>
+     <p class="en">NAT hides the VM from my network but doesn't stop the VM from reaching it. ufw inside the guest denies every private, link-local and carrier-grade NAT range, after allowing DNS and DHCP to VMware's own gateway. <code>192.168.150</code> stands in for the VMnet8 subnet.</p>
+     <p class="es">El NAT esconde la VM de mi red, pero no impide que la VM llegue a ella. ufw dentro de la VM niega todos los rangos privados, link-local y de NAT de operador, después de permitir DNS y DHCP hacia el gateway de VMware. <code>192.168.150</code> representa la subred de VMnet8.</p>
+     <div class="code"><button type="button"><span class="en">Copy</span><span class="es">Copiar</span></button><pre>SUB=192.168.150
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw allow out to $SUB.2 port 53
+sudo ufw allow out to $SUB.254 port 67 proto udp
+sudo ufw deny out to 10.0.0.0/8
+sudo ufw deny out to 172.16.0.0/12
+sudo ufw deny out to 192.168.0.0/16
+sudo ufw deny out to 169.254.0.0/16
+sudo ufw deny out to 100.64.0.0/10
+sudo ufw enable
+sudo ufw status numbered</pre></div>
+    </div>
+    <div class="st">
+     <h3><span class="en">Test after every change</span><span class="es">Probar después de cada cambio</span></h3>
+     <p class="en">A firewall I haven't tested is a guess. The first two checks prove the VM still has internet; the last two prove it can't reach my router or my own computer.</p>
+     <p class="es">Un firewall que no he probado es una suposición. Las dos primeras pruebas demuestran que la VM sigue teniendo internet; las dos últimas, que no llega a mi router ni a mi propia computadora.</p>
+     <div class="code"><button type="button"><span class="en">Copy</span><span class="es">Copiar</span></button><pre>curl -s ifconfig.me       # should print my public IP
+ping -c 2 8.8.8.8         # should work
+ping -c 2 192.168.1.1     # should fail: home router
+ping -c 2 $SUB.1          # should fail: the host on VMnet8</pre></div>
+    </div>
+    <div class="st">
+     <h3><span class="en">Add the reversing tools</span><span class="es">Agregar las herramientas de reversing</span></h3>
+     <p class="en">REA drives Ghidra from the command line and as an MCP server, so an AI agent can query a binary while I follow along in Ghidra's function graph. It needs Java 21 and Node 24. <code>rea doctor</code> reports what is missing, and a harmless system binary is the first test.</p>
+     <p class="es">REA maneja Ghidra desde la línea de comandos y como servidor MCP, así un agente de IA puede consultar un binario mientras yo lo sigo en el grafo de funciones de Ghidra. Necesita Java 21 y Node 24. <code>rea doctor</code> dice qué falta, y la primera prueba es un binario inofensivo del sistema.</p>
+     <div class="code"><button type="button"><span class="en">Copy</span><span class="es">Copiar</span></button><pre>sudo apt install -y openjdk-21-jdk procps
+npm install -g rea-agents
+rea setup
+rea doctor
+rea analyze /usr/bin/ls</pre></div>
+    </div>
+    <div class="st">
+     <h3><span class="en">Snapshot, then pick a network mode</span><span class="es">Snapshot y elegir el modo de red</span></h3>
+     <p class="en">With everything passing I took a snapshot called <b>Clean + REA + ufw</b>. Every analysis starts from it and ends by reverting to it.</p>
+     <p class="es">Con todo funcionando saqué un snapshot llamado <b>Clean + REA + ufw</b>. Cada análisis empieza desde ahí y termina volviendo a él.</p>
+     <div class="scroll"><table>
+      <thead><tr><th><span class="en">Mode</span><span class="es">Modo</span></th><th><span class="en">Network</span><span class="es">Red</span></th><th><span class="en">When</span><span class="es">Cuándo</span></th></tr></thead>
+      <tbody>
+       <tr><td><span class="en">Setup and updates</span><span class="es">Instalación y actualizaciones</span></td><td>NAT + ufw</td><td><span class="en">Installing tools, <code>remnux upgrade</code></span><span class="es">Instalar herramientas, <code>remnux upgrade</code></span></td></tr>
+       <tr><td><span class="en">Static analysis</span><span class="es">Análisis estático</span></td><td><span class="en">Adapter disconnected</span><span class="es">Adaptador desconectado</span></td><td><span class="en">Any time a sample is inside</span><span class="es">Siempre que haya una muestra dentro</span></td></tr>
+       <tr><td><span class="en">Simulated internet</span><span class="es">Internet simulado</span></td><td><span class="en">Host-only + INetSim</span><span class="es">Host-only + INetSim</span></td><td><span class="en">When a sample needs to see a network</span><span class="es">Cuando una muestra necesita ver una red</span></td></tr>
+      </tbody>
+     </table></div>
+    </div>
+   </div>
+  </section>
+
+  <section>
+   <h2><span class="en">What tripped me up</span><span class="es">Dónde me trabé</span></h2>
+   <div class="trip">
+    <div><b><span class="en">Rule order breaks DNS</span><span class="es">El orden de las reglas rompe el DNS</span></b><p class="en">VMware's NAT network sits inside <code>192.168.0.0/16</code>. If the DNS and DHCP allows land after the denies, the VM loses name resolution. <code>ufw status numbered</code> shows the real order.</p><p class="es">La red NAT de VMware está dentro de <code>192.168.0.0/16</code>. Si los permisos de DNS y DHCP quedan después de las negaciones, la VM se queda sin resolución de nombres. <code>ufw status numbered</code> muestra el orden real.</p></div>
+    <div><b><span class="en">Fixing the display reopened the clipboard</span><span class="es">Arreglar la pantalla reabrió el portapapeles</span></b><p class="en">The window wouldn't resize until I installed <code>open-vm-tools</code>, which also turns copy/paste back on. I kept the display fix and switched the clipboard off again under Guest Isolation.</p><p class="es">La ventana no se ajustaba hasta que instalé <code>open-vm-tools</code>, que también vuelve a activar copiar/pegar. Me quedé con el arreglo de pantalla y apagué otra vez el portapapeles en Guest Isolation.</p></div>
+    <div><b><span class="en">The firewall lives inside the thing it guards</span><span class="es">El firewall vive dentro de lo que protege</span></b><p class="en">A sample that gets root can turn ufw off. With the adapter disconnected that doesn't matter, but for running samples on a live network the filter should move outside the VM: a pfSense or OPNsense router VM with REMnux behind it. That is the next upgrade.</p><p class="es">Una muestra que consiga root puede apagar ufw. Con el adaptador desconectado no importa, pero para ejecutar muestras con red el filtro debe salir de la VM: una VM de pfSense u OPNsense como router, con REMnux detrás. Esa es la próxima mejora.</p></div>
+   </div>
+  </section>
+
+  <p class="note en">Built and run on my own hardware and network only. Samples are referenced by SHA-256 and never shared or linked.</p>
+  <p class="note es">Montado y usado solo en mi propio equipo y mi propia red. Las muestras se referencian por SHA-256 y nunca se comparten ni se enlazan.</p>
+  <nav class="next" aria-label="More lab notes"><a href="#lab-linux-ssh-authlog"><span class="en">Previous: SSH intrusion in auth.log</span><span class="es">Anterior: intrusión por SSH</span></a><a href="#labs"><span class="en">All lab notes</span><span class="es">Todas las notas</span></a></nav>
+ </div>
+</main>
+</article>
+
 <footer class="foot">
  <div class="wrap">
   <span>© 2026 Logi Manuel Martínez</span>
@@ -519,8 +971,42 @@ function setLang(l,save){
  draw(true);
 }
 btns.forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l,true)));
-window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h==='es'||h==='en')setLang(h,false)});
+const home=document.getElementById('home');
+const views=[...document.querySelectorAll('.labview')];
+const baseTitle=document.title;
+function route(){
+ const h=decodeURIComponent(location.hash.slice(1));
+ if(h==='es'||h==='en'){setLang(h,false);return}
+ const v=views.find(x=>x.id===h);
+ if(v){
+  home.hidden=true;
+  views.forEach(x=>{x.hidden=x!==v});
+  document.title=v.dataset.title+' | '+baseTitle;
+  window.scrollTo(0,0);
+  return;
+ }
+ const wasHidden=home.hidden;
+ home.hidden=false;
+ views.forEach(x=>{x.hidden=true});
+ document.title=baseTitle;
+ if(wasHidden){
+  const el=h?document.getElementById(h):null;
+  requestAnimationFrame(()=>{if(el)el.scrollIntoView();else window.scrollTo(0,0)});
+ }
+}
+window.addEventListener('hashchange',route);
 setLang(L(),false);
+route();
+document.querySelectorAll('.labview .code').forEach(box=>{
+ const b=box.querySelector('button'),pre=box.querySelector('pre');
+ if(!b||!pre)return;
+ const label=b.innerHTML;
+ b.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(pre.innerText);b.textContent=L()==='es'?'Copiado':'Copied';b.classList.add('ok')}
+  catch(e){b.textContent=L()==='es'?'Selecciona el texto':'Select the text'}
+  setTimeout(()=>{b.innerHTML=label;b.classList.remove('ok')},1800);
+ });
+});
 const cp=document.getElementById('copy');
 cp.addEventListener('click',async()=>{
  cp.classList.remove('done','fail');
