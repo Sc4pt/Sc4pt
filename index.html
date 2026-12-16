@@ -502,6 +502,7 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:ro
 .labview th,.labview td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
 .labview th{font-size:14px;color:var(--mut);font-weight:700;border-bottom:2px solid var(--ink)}
 .labview .trip{display:grid;gap:12px}
+.labview .shots{display:grid;gap:4px;margin:12px 0}
 .labview .trip div{border:1px solid var(--rule);border-radius:14px;padding:14px 18px;background:var(--soft)}
 .labview .trip b{display:block;margin-bottom:2px}
 .labview .trip p{margin:0;color:var(--mut);font-size:16px}
@@ -513,6 +514,9 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:ro
 .labview .note{font-size:15px;color:var(--mut);border-top:1px solid var(--rule);padding-top:16px}
 .labview .next{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;border-top:2px solid var(--ink);padding-top:18px}
 .labview .next a{font-weight:700;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;color:var(--blue)}
+.labview figure.shot{margin:12px 0 16px}
+.labview figure.shot img{display:block;max-width:100%;height:auto;border:1px solid var(--rule);border-radius:12px}
+.labview figure.shot figcaption{font-size:15px;color:var(--mut);margin-top:8px}
 @media(max-width:600px){.labview table{font-size:14px}.labview th,.labview td{padding:8px 8px 8px 0}}
 </style>
 <article class="labview" id="lab-threat-hunt-kql" data-title="Threat hunting a loader with KQL" style="--c:var(--blue)" hidden>
@@ -619,6 +623,8 @@ logs_edr_CL
 | where process_parent_name contains "powershell.exe"
 | project timestamp, host_name, process_name, process_command_line, process_parent_pid
 | order by timestamp asc</pre></div>
+<figure class="shot"><img src="assets/labs/threat-hunt-kql/powershell-parent-explorer.png" alt="EDR event for the PowerShell download cradle with explorer.exe as its parent" loading="lazy"><figcaption><span class="en">The cradle in the EDR: <code>-nop -w hidden</code>, <code>IEX</code> + <code>DownloadString</code>, and <code>explorer.exe</code> (PID 8408) as the parent. This is where I learned it ran the morning after the DLL.</span><span class="es">El cradle en el EDR: <code>-nop -w hidden</code>, <code>IEX</code> + <code>DownloadString</code>, y <code>explorer.exe</code> (PID 8408) como padre. Aquí vi que corrió la mañana siguiente a la DLL.</span></figcaption></figure>
+
     </div>
     <div class="st">
      <h3><span class="en">5. Discovery</span><span class="es">5. Reconocimiento</span></h3>
@@ -636,7 +642,8 @@ logs_edr_CL
        <tr><td><code>driverquery &gt;&gt; %TEMP%\4FCE.bin1</code></td><td>T1082, T1074.001</td><td><span class="en">Drivers (EDR, VM), saved to a staging file</span><span class="es">Drivers (EDR, VM), guardados en un archivo de staging</span></td></tr>
       </tbody>
      </table></div>
-     <p class="en">No single command is unusual. The pattern is the burst: many of them from one parent in a few minutes, the same set seen after Ursnif, Qakbot or IcedID infections when a human operator takes over.</p>
+     <figure class="shot"><img src="assets/labs/threat-hunt-kql/powershell-children-discovery.png" alt="Process events whose parent is PowerShell PID 3544: rundll32.exe followed by systeminfo, nltest, ipconfig, whoami and a ping to the DC" loading="lazy"><figcaption><span class="en">Everything PowerShell PID 3544 started: <code>rundll32.exe</code> at 11:49:17, then the discovery commands one after another until 11:55:20. One parent, one host, six minutes.</span><span class="es">Todo lo que lanzó el PowerShell PID 3544: <code>rundll32.exe</code> a las 11:49:17 y después los comandos de reconocimiento uno tras otro hasta las 11:55:20. Un padre, un equipo, seis minutos.</span></figcaption></figure>
+<p class="en">No single command is unusual. The pattern is the burst: many of them from one parent in a few minutes, the same set seen after Ursnif, Qakbot or IcedID infections when a human operator takes over.</p>
      <p class="es">Ningún comando es raro por sí solo. El patrón es la ráfaga: muchos desde un mismo padre en pocos minutos, el mismo set que se ve tras infecciones de Ursnif, Qakbot o IcedID cuando entra un operador humano.</p>
     </div>
     <div class="st">
@@ -646,6 +653,9 @@ logs_edr_CL
      <div class="code"><button type="button"><span class="en">Copy</span><span class="es">Copiar</span></button><pre>/jerry/eLfP9iPyjf2/bs439BI5dwxob2/PO_2B_2B26pmkfU5EjcQ7/.../KfjF0AGM/XSqen.bob</pre></div>
      <p class="en">A fixed first folder, then Base64 chopped into fake folders, with <code>_2F</code> for <code>/</code>, <code>_2B</code> for <code>+</code> and a made-up extension at the end: the classic Ursnif URI, with bot data encrypted inside it (T1132.001). The other family was short paths repeated at a steady rhythm and named like jQuery files, so the beacon looks like a page loading a library (T1001.003). For connections outside the web ports I moved to Sysmon Event ID 3, which names the process behind each connection.</p>
      <p class="es">Una primera carpeta fija, después Base64 troceado en carpetas falsas, con <code>_2F</code> en lugar de <code>/</code>, <code>_2B</code> en lugar de <code>+</code> y una extensión inventada al final: la URI clásica de Ursnif, con datos del bot cifrados dentro (T1132.001). La otra familia eran rutas cortas repetidas a ritmo constante y con nombre de archivos de jQuery, para que el beacon parezca una página cargando una librería (T1001.003). Para las conexiones fuera de los puertos web pasé al Event ID 3 de Sysmon, que dice qué proceso hay detrás de cada conexión.</p>
+<figure class="shot"><img src="assets/labs/threat-hunt-kql/zeek-http-paths-query.png" alt="KQL query counting Zeek HTTP requests by url_path and destination_ip" loading="lazy"><figcaption><span class="en">The query that split the C2 traffic: count Zeek HTTP requests by path and destination, most repeated first.</span><span class="es">La consulta que separó el tráfico de C2: contar las peticiones HTTP de Zeek por ruta y destino, las más repetidas primero.</span></figcaption></figure>
+<figure class="shot"><img src="assets/labs/threat-hunt-kql/zeek-loader-c2-port-80.png" alt="Zeek events from 192.168.56.95 to 91.212.166.44 on port 80 starting at 20:20:32 on 4 July" loading="lazy"><figcaption><span class="en">The loader's first check-ins, about a minute after regsvr32 ran the DLL: <code>conn</code>, <code>http</code> and <code>files</code> events, all on port 80. I first took this host for the non-web connection.</span><span class="es">Los primeros check-ins del loader, cerca de un minuto después de que regsvr32 ejecutara la DLL: eventos <code>conn</code>, <code>http</code> y <code>files</code>, todos por el puerto 80. Al principio confundí este host con la conexión fuera de los puertos web.</span></figcaption></figure>
+
      <div class="code"><button type="button"><span class="en">Copy</span><span class="es">Copiar</span></button><pre>// beacons: the same path again and again
 logs_network_red_CL
 | where source_ip == "192.168.56.95"
@@ -694,6 +704,13 @@ logs_system_red_CL
     <div><b><span class="en">I guessed the wrong URI scheme</span><span class="es">Adiviné mal el esquema URI</span></b><p class="en">I expected <code>javascript:</code>, the scheme seen most often with mshta. The command line said <code>about:</code>. Read the evidence before answering from memory.</p><p class="es">Esperaba <code>javascript:</code>, el esquema que más se ve con mshta. La línea de comandos decía <code>about:</code>. Leer la evidencia antes de responder de memoria.</p></div>
     <div><b><span class="en">Port 80 is not a non-web port</span><span class="es">El puerto 80 no es un puerto no web</span></b><p class="en">The first outside IP I found looked like the answer until I read the port column: it was the loader's web C2. Filtering ports in the query would have saved the detour.</p><p class="es">La primera IP externa que encontré parecía la respuesta hasta que leí la columna del puerto: era el C2 web del loader. Filtrar los puertos en la consulta me habría ahorrado el desvío.</p></div>
     <div><b><span class="en">The query engine only takes part of KQL</span><span class="es">El motor solo acepta parte de KQL</span></b><p class="en">It refused <code>search</code> without a table, <code>getschema</code> and verbatim <code>@"..."</code> strings, returned a 503 on an unbounded query and a semantic error on a time filter. I also looked for Sysmon event codes in the EDR table, where that column doesn't exist. Every query now starts from one named table, uses ordinary escaped strings and ends with <code>take</code>.</p><p class="es">Rechazó <code>search</code> sin tabla, <code>getschema</code> y los strings verbatim <code>@"..."</code>, devolvió un 503 con una consulta sin acotar y un error semántico con un filtro de tiempo. Además busqué códigos de evento de Sysmon en la tabla del EDR, donde esa columna no existe. Ahora cada consulta empieza por una tabla con nombre, usa strings normales escapados y termina con <code>take</code>.</p></div>
+</div>
+<div class="shots">
+<figure class="shot"><img src="assets/labs/threat-hunt-kql/error-table-root.png" alt="Query failed: the Azure query must start with one literal table root" loading="lazy"><figcaption><span class="en"><code>search</code> without a table: refused.</span><span class="es"><code>search</code> sin tabla: rechazado.</span></figcaption></figure>
+<figure class="shot"><img src="assets/labs/threat-hunt-kql/error-getschema.png" alt="Query failed: the Azure pipeline contains an unapproved operator, after running getschema" loading="lazy"><figcaption><span class="en"><code>getschema</code>: not an approved operator.</span><span class="es"><code>getschema</code>: operador no aprobado.</span></figcaption></figure>
+<figure class="shot"><img src="assets/labs/threat-hunt-kql/error-event-code-column.png" alt="Query failed to resolve column event_code in the EDR table" loading="lazy"><figcaption><span class="en">Looking for Sysmon's <code>event_code</code> in the EDR table, where it doesn't exist.</span><span class="es">Buscando el <code>event_code</code> de Sysmon en la tabla del EDR, donde no existe.</span></figcaption></figure>
+</div>
+<div class="trip">
     <div><b><span class="en">Right answer, wrong format</span><span class="es">Respuesta correcta, formato equivocado</span></b><p class="en">Spaces around a <code>|</code>, an <code>s</code> left over from the <code>/s</code> switch, or a whole command line where two parts were asked for were each enough to fail.</p><p class="es">Espacios alrededor de un <code>|</code>, una <code>s</code> que quedó del switch <code>/s</code>, o una línea de comandos entera donde se pedían dos partes bastaron cada uno para fallar.</p></div>
    </div>
   </section>
@@ -719,8 +736,8 @@ logs_system_red_CL
 | take 100</pre></div>
   </section>
 
-  <p class="note en">Indicators are defanged and come from a training lab. The lab's name and its question-and-answer key are left out; the findings are mine.</p>
-  <p class="note es">Los indicadores están neutralizados y salen de un laboratorio de práctica. El nombre del lab y su clave de preguntas y respuestas quedan fuera; los hallazgos son míos.</p>
+  <p class="note en">Indicators in the text are defanged; the screenshots are unedited lab output. They come from a training lab. The lab's name and its question-and-answer key are left out; the findings are mine.</p>
+  <p class="note es">Los indicadores del texto están neutralizados; las capturas son la salida del lab sin editar. Salen de un laboratorio de práctica. El nombre del lab y su clave de preguntas y respuestas quedan fuera; los hallazgos son míos.</p>
   <nav class="next" aria-label="More lab notes"><a href="#labs"><span class="en">All lab notes</span><span class="es">Todas las notas</span></a><a href="#lab-macro-to-cloud-intrusion"><span class="en">Next: macro to cloud intrusion</span><span class="es">Siguiente: de una macro a la nube</span></a></nav>
  </div>
 </main>
